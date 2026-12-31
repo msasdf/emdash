@@ -739,8 +739,8 @@
     },
     {
       "slug": "posts",
-      "label": "المدونات",
-      "labelSingular": "مقال",
+      "label": "المقالات",
+      "labelSingular": "مقالة",
       "description": "مقالات يومية بمكوّنات مثل الصفحات",
       "icon": "article",
       "titleField": "title",

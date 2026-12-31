@@ -28,14 +28,14 @@ try {
 Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=300')
 ---
 
-<BaseLayout settings={settings} path="/posts" title={`المدونات - ${settings.site_name}`} description={settings.description}>
+<BaseLayout settings={settings} path="/posts" title={`المقالات - ${settings.site_name}`} description={settings.description}>
   <div class="container container--narrow legal-head">
     <nav class="breadcrumbs" aria-label="مسار التنقل">
       <a href="/">الرئيسية</a>
       <span aria-hidden="true">/</span>
-      <span>المدونات</span>
+      <span>المقالات</span>
     </nav>
-    <h1>المدونات</h1>
+    <h1>المقالات</h1>
   </div>
   <section class="section">
     <div class="container">
