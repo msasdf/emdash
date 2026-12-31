@@ -1,4 +1,5 @@
 ---
+import { PortableText } from 'emdash/ui'
 import { str } from '../../lib/format'
 
 interface Props {
@@ -7,15 +8,18 @@ interface Props {
 
 const { value } = Astro.props
 const heading = str(value.heading)
-const content = str(value.content)
+const content = value.content
+const hasContent = Array.isArray(content) ? content.length > 0 : Boolean(String(content ?? '').trim())
 const width = str(value.width) === 'normal' ? 'normal' : 'narrow'
 ---
 
-{content && (
+{hasContent && (
   <section class="section">
     <div class:list={['container', { 'container--narrow': width !== 'normal' }]}>
       {heading && <h2 class="section__title section__title--start">{heading}</h2>}
-      <div class="prose" set:html={content} />
+      <div class="prose">
+        <PortableText value={content} />
+      </div>
     </div>
   </section>
 )}
