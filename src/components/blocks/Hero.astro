@@ -2,6 +2,7 @@
 import Icon from '../Icon.astro'
 import Button from '../Button.astro'
 import StoreBadges from '../StoreBadges.astro'
+import { Image } from 'emdash/ui'
 import { mediaAlt, mediaUrl, str, truthy } from '../../lib/format'
 import type { SiteSettings } from '../../lib/site'
 
@@ -24,7 +25,21 @@ const showBadges = value.show_app_badges === undefined || value.show_app_badges 
 
 <section class={`hero hero--${align}`}>
   <div class="hero__glow" aria-hidden="true"></div>
-  {imageUrl && (
+  {value.image ? (
+    <Image
+      class="hero__logo"
+      image={value.image as any}
+      width={132}
+      height={132}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      alt={imageAlt}
+      priority={first}
+      loading={first ? 'eager' : 'lazy'}
+      decoding="async"
+      {...(first ? { fetchpriority: 'high' } : {})}
+    />
+  ) : imageUrl ? (
     <img
       class="hero__logo"
       src={imageUrl}
@@ -35,7 +50,7 @@ const showBadges = value.show_app_badges === undefined || value.show_app_badges 
       decoding="async"
       {...(first ? { fetchpriority: 'high' } : {})}
     />
-  )}
+  ) : null}
   {eyebrow && <p class="hero__eyebrow"><Icon name="sparkles" size={16} /> {eyebrow}</p>}
   {heading && (first ? <h1 class="hero__title">{heading}</h1> : <h2 class="hero__title">{heading}</h2>)}
   {subheading && <p class="hero__sub">{subheading}</p>}

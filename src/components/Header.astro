@@ -45,14 +45,17 @@ const isActive = (url: string | undefined) => {
   <div class="container site-header__inner">
     <a class="brand" href="/" aria-label={siteName}>
       {logo?.url ? (
-        <img
-          src="/logo-150.png"
-          srcset="/logo-150.png 150w, /logo-300.png 300w, /logo.png 1024w"
-          sizes="44px"
-          width="44"
-          height="44"
-          alt={logo.alt || siteName}
-        />
+        <picture>
+          <source type="image/webp" srcset="/logo-150.webp 150w, /logo-300.webp 300w" sizes="44px" />
+          <img
+            src="/logo-150.png"
+            srcset="/logo-150.png 150w, /logo-300.png 300w, /logo.png 1024w"
+            sizes="44px"
+            width="44"
+            height="44"
+            alt={logo.alt || siteName}
+          />
+        </picture>
       ) : <span class="brand__mark">{siteName.slice(0, 1)}</span>}
       <span class="brand__text">
         <strong>{siteName}</strong>
