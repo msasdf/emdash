@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+.emdash
+data
+data2
+uploads
+.git
+.env
+.env.*
+*.log

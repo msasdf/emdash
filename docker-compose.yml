@@ -1,0 +1,44 @@
+# EmDash 1.8.0 — Dokploy Compose (SQLite, single service)
+# Source: Git repo (this repo) -> Dokploy builds the Dockerfile.
+# Environment tab: paste the variables block (see .env.example / README).
+
+services:
+  emdash:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: emdash:1.8.0
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "80"
+      EMDASH_SITE_URL: ${EMDASH_SITE_URL:?set EMDASH_SITE_URL}
+      EMDASH_ENCRYPTION_KEY: ${EMDASH_ENCRYPTION_KEY:?set EMDASH_ENCRYPTION_KEY}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?set ADMIN_EMAIL}
+      ADMIN_NAME: ${ADMIN_NAME:-}
+      SITE_TITLE: ${SITE_TITLE:-}
+      SITE_TAGLINE: ${SITE_TAGLINE:-}
+      EMAIL_SMTP_HOST: ${EMAIL_SMTP_HOST:-}
+      EMAIL_SMTP_PORT: ${EMAIL_SMTP_PORT:-587}
+      EMAIL_SMTP_USER: ${EMAIL_SMTP_USER:-}
+      EMAIL_SMTP_PASS: ${EMAIL_SMTP_PASS:-}
+      EMAIL_SMTP_SECURE: ${EMAIL_SMTP_SECURE:-starttls}
+      EMAIL_SMTP_FROM_EMAIL: ${EMAIL_SMTP_FROM_EMAIL:-}
+      EMAIL_SMTP_FROM_NAME: ${EMAIL_SMTP_FROM_NAME:-}
+    volumes:
+      - emdash-data:/app/data
+      - emdash-uploads:/app/uploads
+    networks:
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+
+volumes:
+  emdash-data:
+  emdash-uploads:
+
+networks:
+  dokploy-network:
+    external: true
