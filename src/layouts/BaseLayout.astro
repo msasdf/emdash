@@ -32,8 +32,8 @@ const themeColor = '#050505'
 const faviconUrl = settings.favicon?.url || '/favicon.png'
 const faviconType = /\.svg(\?|$)/i.test(faviconUrl) ? 'image/svg+xml' : 'image/png'
 // Google Tag Manager: معطّل افتراضياً. حاوية GTM-K3DDGNHX خاصة بـ lbeeb.net ولا تُستخدم في النسخة.
-// لتفعيل حاوية خاصة بهذه النسخة اضبط PUBLIC_GTM_ID.
-const gtmId = import.meta.env.PUBLIC_GTM_ID ?? ''
+// لتفعيل حاوية خاصة بهذه النسخة اضبط PUBLIC_GTM_ID في متغيّرات البيئة (يعمل وقت التشغيل بلا إعادة بناء).
+const gtmId = process.env.PUBLIC_GTM_ID ?? ''
 
 const siteGraph = jsonLd.length
   ? jsonLd
