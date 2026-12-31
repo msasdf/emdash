@@ -68,7 +68,7 @@ export async function loadSite(): Promise<SiteSettings> {
     tagline,
     description: String(data.description ?? '') || tagline,
     logo: { url: '/logo.png', alt: siteName },
-    favicon: { url: '/favicon.svg' },
+    favicon: { url: '/favicon.png' },
     og_image: { url: '/og.png' },
     nav: navList(data.nav),
     footer_links: navList(data.footer_links),
