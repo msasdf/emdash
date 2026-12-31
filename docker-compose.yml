@@ -34,6 +34,16 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=dokploy-network
+      - traefik.http.middlewares.emdash-lbeeb-https.redirectscheme.scheme=https
+      - traefik.http.routers.emdash-lbeeb-web.rule=Host(`cms.lbeeb.xyz`)
+      - traefik.http.routers.emdash-lbeeb-web.entrypoints=web
+      - traefik.http.routers.emdash-lbeeb-web.middlewares=emdash-lbeeb-https
+      - traefik.http.routers.emdash-lbeeb-web.service=emdash-lbeeb-svc
+      - traefik.http.routers.emdash-lbeeb-websecure.rule=Host(`cms.lbeeb.xyz`)
+      - traefik.http.routers.emdash-lbeeb-websecure.entrypoints=websecure
+      - traefik.http.routers.emdash-lbeeb-websecure.tls.certresolver=letsencrypt
+      - traefik.http.routers.emdash-lbeeb-websecure.service=emdash-lbeeb-svc
+      - traefik.http.services.emdash-lbeeb-svc.loadbalancer.server.port=80
 
 volumes:
   emdash-data:
