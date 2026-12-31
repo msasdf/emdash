@@ -4,7 +4,7 @@ set -e
 cd /app
 
 # Start the EmDash server; the first request applies pending migrations.
-node ./dist/server/entry.mjs &
+node ./server.mjs &
 SERVER_PID=$!
 
 # Create the first admin account once the database is ready (idempotent).
