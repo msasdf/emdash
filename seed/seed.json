@@ -736,6 +736,59 @@
           }
         }
       ]
+    },
+    {
+      "slug": "posts",
+      "label": "المدونات",
+      "labelSingular": "مقال",
+      "description": "مقالات يومية بمكوّنات مثل الصفحات",
+      "icon": "article",
+      "titleField": "title",
+      "urlPattern": "/posts/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "seo",
+        "scheduling"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "العنوان",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "seo_title",
+          "label": "عنوان SEO",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "وصف SEO",
+          "type": "text"
+        },
+        {
+          "slug": "layout",
+          "label": "المكوّنات",
+          "type": "blocks",
+          "validation": {
+            "allowedTypes": [
+              "hero",
+              "features",
+              "steps",
+              "faq",
+              "cta",
+              "notice",
+              "rich_text",
+              "image_text",
+              "video"
+            ]
+          }
+        }
+      ]
     }
   ],
   "content": {
@@ -1042,5 +1095,17 @@
         }
       }
     ]
-  }
+  },
+  "taxonomies": [
+    {
+      "name": "category",
+      "label": "التصنيفات",
+      "labelSingular": "تصنيف",
+      "hierarchical": true,
+      "collections": [
+        "posts"
+      ],
+      "terms": []
+    }
+  ]
 }

@@ -1,0 +1,76 @@
+---
+import { getEmDashCollection, getTermsForEntries, getTaxonomyTermsWithCacheHint } from 'emdash'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import PostCard from '../../components/PostCard.astro'
+import NotFound from '../../components/NotFound.astro'
+import { loadSite } from '../../lib/site'
+
+const { slug = '' } = Astro.params
+const settings = await loadSite()
+
+let term: { slug: string; label: string } | null = null
+try {
+  const res = await getTaxonomyTermsWithCacheHint('category', { includeCounts: false })
+  const list = (res.data ?? []) as { slug: string; label: string }[]
+  term = list.find((item) => item.slug === String(slug)) ?? null
+} catch {
+  term = null
+}
+if (!term) Astro.response.status = 404
+
+let posts: { id: string; title: string; date: string }[] = []
+let categoriesByEntry = new Map<string, { slug: string; label: string }[]>()
+if (term) {
+  try {
+    const { entries } = await getEmDashCollection('posts', { where: { category: term.slug }, orderBy: { published_at: 'desc' }, limit: 50 })
+    const formatDate = (value: unknown) => {
+      if (!value) return ''
+      const d = new Date(String(value))
+      return Number.isNaN(d.getTime()) ? '' : new Intl.DateTimeFormat('ar', { day: 'numeric', month: 'long', year: 'numeric' }).format(d)
+    }
+    posts = entries.map((entry) => ({
+      id: String(entry.id ?? entry.data?.id ?? ''),
+      title: String(entry.data?.title ?? ''),
+      date: formatDate(entry.data?.publishedAt ?? entry.data?.published_at ?? entry.data?.updatedAt),
+    })).filter((p) => p.id && p.title)
+    if (posts.length) {
+      categoriesByEntry = (await getTermsForEntries('posts', posts.map((p) => p.id), 'category')) as typeof categoriesByEntry
+    }
+  } catch {
+    posts = []
+  }
+}
+---
+
+<BaseLayout settings={settings} path={`/category/${slug}`} title={`${term?.label ?? 'تصنيف'} - ${settings.site_name}`} description={settings.description} noindex={!term}>
+  {!term && <NotFound />}
+  {term && (
+    <div class="container container--narrow legal-head">
+      <nav class="breadcrumbs" aria-label="مسار التنقل">
+        <a href="/">الرئيسية</a>
+        <span aria-hidden="true">/</span>
+        <a href="/posts">المدونات</a>
+        <span aria-hidden="true">/</span>
+        <span>{term.label}</span>
+      </nav>
+      <h1>{term.label}</h1>
+    </div>
+  )}
+  {term && (
+    <section class="section">
+      <div class="container">
+        {posts.length > 0 ? (
+          <div class="cards cards--3">
+            {posts.map((post) => (
+              <PostCard id={post.id} title={post.title} dateLabel={post.date} categories={(categoriesByEntry.get(post.id) ?? []).map((t) => ({ slug: t.slug, label: t.label }))} />
+            ))}
+          </div>
+        ) : (
+          <div class="empty-state">
+            <h2>لا توجد مقالات في هذا التصنيف بعد</h2>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+</BaseLayout>

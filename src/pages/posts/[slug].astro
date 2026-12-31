@@ -1,0 +1,72 @@
+---
+import { getEmDashEntry, getTermsForEntries } from 'emdash'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Blocks, { type Block } from '../../components/Blocks.astro'
+import NotFound from '../../components/NotFound.astro'
+import { loadSite } from '../../lib/site'
+
+const { slug = '' } = Astro.params
+const settings = await loadSite()
+
+let entry: { id: string; data: Record<string, unknown> } | null = null
+try {
+  const res = await getEmDashEntry('posts', String(slug))
+  entry = res.entry ? { id: String(res.entry.id), data: (res.entry.data as Record<string, unknown>) ?? {} } : null
+} catch {
+  entry = null
+}
+if (!entry) Astro.response.status = 404
+
+let categories: { slug: string; label: string }[] = []
+if (entry) {
+  try {
+    const map = (await getTermsForEntries('posts', [entry.id], 'category')) as Map<string, { slug: string; label: string }[]>
+    categories = map.get(entry.id) ?? []
+  } catch {
+    categories = []
+  }
+}
+
+const data = entry?.data ?? {}
+const blocks = (Array.isArray(data.layout) ? data.layout : []) as Block[]
+const heading = String(data.title ?? '')
+const title = String(data.seo_title ?? '') || (entry ? `${heading} - ${settings.site_name}` : 'الصفحة غير موجودة')
+const description = String(data.seo_description ?? '') || settings.description
+const published = data.publishedAt ?? data.published_at ?? data.updatedAt
+const dateLabel = published
+  ? new Intl.DateTimeFormat('ar', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(String(published)))
+  : ''
+---
+
+<BaseLayout settings={settings} path={`/posts/${slug}`} title={title} description={description} noindex={!entry} bodyClass="page-legal">
+  {!entry && <NotFound />}
+  {entry && (
+    <div class="container container--narrow legal-head">
+      <nav class="breadcrumbs" aria-label="مسار التنقل">
+        <a href="/">الرئيسية</a>
+        <span aria-hidden="true">/</span>
+        <a href="/posts">المدونات</a>
+        <span aria-hidden="true">/</span>
+        <span>{heading}</span>
+      </nav>
+      <h1>{heading}</h1>
+      {(dateLabel || categories.length > 0) && (
+        <p class="card__desc">
+          {dateLabel && <time>{dateLabel}</time>}
+          {dateLabel && categories.length > 0 && ' · '}
+          {categories.map((term, index) => (
+            <>{index > 0 && ' · '}<a href={`/category/${term.slug}`}>{term.label}</a></>
+          ))}
+        </p>
+      )}
+    </div>
+  )}
+  {entry && blocks.length > 0 && <Blocks blocks={blocks} settings={settings} />}
+  {entry && blocks.length === 0 && (
+    <section class="section">
+      <div class="container container--narrow empty-state">
+        <p>هذا المقال بلا مكوّنات بعد. أضف مكوّنات من لوحة التحكم.</p>
+      </div>
+    </section>
+  )}
+</BaseLayout>

@@ -1,22 +1,39 @@
 import type { APIRoute } from 'astro'
-import { getEmDashCollection } from 'emdash'
+import { getEmDashCollection, getTaxonomyTermsWithCacheHint } from 'emdash'
 import { siteOrigin } from '../lib/site'
 
 export const GET: APIRoute = async ({ url }) => {
   const origin = siteOrigin(url.origin)
-  const paths: string[] = ['/']
+  const paths: string[] = ['/', '/posts']
   try {
     const { entries } = await getEmDashCollection('pages', { limit: 100 })
     for (const entry of entries) {
-      const slug = entry.data?.id ? String((entry as unknown as { slug?: string }).slug ?? '') : ''
-      const safeSlug = slug || String((entry as unknown as { data: { slug?: string } }).data.slug ?? '')
-      if (!safeSlug || safeSlug === 'home') continue
-      paths.push(`/${safeSlug}/`)
+      const slug = String(entry.id ?? entry.data?.slug ?? '')
+      if (!slug || slug === 'home') continue
+      paths.push(`/${slug}/`)
     }
   } catch {
-    // تجاهل: تُنشر الـsitemap بالصفحة الرئيسية فقط
+    // صفحات فقط
   }
-  const rows = paths.map((item) => `  <url><loc>${origin}${item}</loc></url>`)
+  try {
+    const { entries } = await getEmDashCollection('posts', { limit: 200, orderBy: { published_at: 'desc' } })
+    for (const entry of entries) {
+      const slug = String(entry.id ?? entry.data?.slug ?? '')
+      if (slug) paths.push(`/posts/${slug}/`)
+    }
+  } catch {
+    // بلا مقالات
+  }
+  try {
+    const terms = await getTaxonomyTermsWithCacheHint('category', { includeCounts: false })
+    for (const term of (terms.data ?? []) as { slug?: string }[]) {
+      if (term.slug) paths.push(`/category/${term.slug}/`)
+    }
+  } catch {
+    // بلا تصنيفات
+  }
+  const unique = [...new Set(paths)]
+  const rows = unique.map((item) => `  <url><loc>${origin}${item}</loc></url>`)
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`
   return new Response(xml, {
     headers: {

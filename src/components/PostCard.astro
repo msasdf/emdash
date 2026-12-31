@@ -1,0 +1,23 @@
+---
+interface Props {
+  id: string
+  title: string
+  date?: string
+  dateLabel?: string
+  categories?: { slug: string; label: string }[]
+}
+
+const { id, title, dateLabel = '', categories = [] } = Astro.props
+---
+
+<article class="card">
+  <h3 class="card__title"><a href={`/posts/${id}`}>{title}</a></h3>
+  {dateLabel && <p class="card__desc"><time>{dateLabel}</time></p>}
+  {categories.length > 0 && (
+    <p class="card__link">
+      {categories.map((term, index) => (
+        <>{index > 0 && ' · '}<a href={`/category/${term.slug}`}>{term.label}</a></>
+      ))}
+    </p>
+  )}
+</article>
