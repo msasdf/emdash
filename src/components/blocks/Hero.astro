@@ -1,0 +1,50 @@
+---
+import Icon from '../Icon.astro'
+import Button from '../Button.astro'
+import StoreBadges from '../StoreBadges.astro'
+import { mediaAlt, mediaUrl, str, truthy } from '../../lib/format'
+import type { SiteSettings } from '../../lib/site'
+
+interface Props {
+  value: Record<string, unknown>
+  settings: SiteSettings
+  first?: boolean
+}
+
+const { value, settings, first = false } = Astro.props
+const imageUrl = mediaUrl(value.image) || settings.logo?.url || ''
+const imageAlt = mediaAlt(value.image, settings.logo?.alt || settings.site_name || 'الشعار')
+const align = str(value.align) === 'start' ? 'start' : 'center'
+const eyebrow = str(value.eyebrow)
+const heading = str(value.heading)
+const subheading = str(value.subheading)
+const buttons = (Array.isArray(value.buttons) ? value.buttons : []) as Record<string,unknown>[]
+const showBadges = value.show_app_badges === undefined || value.show_app_badges === null ? true : truthy(value.show_app_badges)
+---
+
+<section class={`hero hero--${align}`}>
+  <div class="hero__glow" aria-hidden="true"></div>
+  {imageUrl && (
+    <img
+      class="hero__logo"
+      src={imageUrl}
+      width="132"
+      height="132"
+      alt={imageAlt}
+      loading={first ? 'eager' : 'lazy'}
+      decoding="async"
+      {...(first ? { fetchpriority: 'high' } : {})}
+    />
+  )}
+  {eyebrow && <p class="hero__eyebrow"><Icon name="sparkles" size={16} /> {eyebrow}</p>}
+  {heading && (first ? <h1 class="hero__title">{heading}</h1> : <h2 class="hero__title">{heading}</h2>)}
+  {subheading && <p class="hero__sub">{subheading}</p>}
+  {buttons.length > 0 && (
+    <div class="hero__actions">
+      {buttons.map((button) => (
+        <Button label={str(button.label)} url={str(button.url)} style={str(button.style)} />
+      ))}
+    </div>
+  )}
+  {showBadges && <StoreBadges playStore={settings.app_links?.play_store} appStore={settings.app_links?.app_store} />}
+</section>

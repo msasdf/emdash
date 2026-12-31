@@ -1,0 +1,30 @@
+---
+import Button from '../Button.astro'
+import { str } from '../../lib/format'
+
+interface Props {
+  value: Record<string, unknown>
+}
+
+const { value } = Astro.props
+const heading = str(value.heading)
+const text = str(value.text)
+const variant = str(value.variant) === 'green' ? 'green' : 'gold'
+const buttons = (Array.isArray(value.buttons) ? value.buttons : []) as Record<string, unknown>[]
+---
+
+<section class="section">
+  <div class="container">
+    <div class={`cta cta--${variant}`}>
+      {heading && <h2>{heading}</h2>}
+      {text && <p>{text}</p>}
+      {buttons.length > 0 && (
+        <div class="cta__actions">
+          {buttons.map((button) => (
+            <Button label={str(button.label)} url={str(button.url)} style={str(button.style)} />
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</section>

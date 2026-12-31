@@ -1,0 +1,15 @@
+---
+import { ICON_PATHS } from '../lib/icons'
+
+interface Props {
+  name: string
+  size?: number
+  class?: string
+}
+const { name, size = 24, class: className = '' } = Astro.props
+const d = ICON_PATHS[name] || ICON_PATHS.check
+---
+
+<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={d} />
+</svg>

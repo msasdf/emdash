@@ -1,0 +1,63 @@
+---
+import { getEmDashEntry } from 'emdash'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Blocks, { type Block } from '../components/Blocks.astro'
+import NotFound from '../components/NotFound.astro'
+import { loadSite } from '../lib/site'
+
+const { slug = '' } = Astro.params
+const cleanSlug = String(slug).replace(/^\/+|\/+$/g, '')
+const settings = await loadSite()
+
+let page: Record<string, unknown> | null = null
+try {
+  const { entry } = await getEmDashEntry('pages', cleanSlug)
+  page = (entry?.data as Record<string, unknown>) ?? null
+} catch {
+  page = null
+}
+// الصفحة الرئيسية لها مسارها الخاص.
+if (cleanSlug === 'home') page = null
+
+if (!page) Astro.response.status = 404
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=300')
+
+const data = page ?? {}
+const blocks = (Array.isArray(data.layout) ? data.layout : []) as Block[]
+const heading = String(data.title ?? '')
+const title = String(data.seo_title ?? '') || (page ? `${heading} - ${settings.site_name}` : 'الصفحة غير موجودة')
+const description = String(data.seo_description ?? '') || settings.description
+const isLegal = ['privacy', 'terms', 'delete-account'].includes(cleanSlug)
+---
+
+<BaseLayout
+  settings={settings}
+  path={`/${cleanSlug}`}
+  title={title}
+  description={description}
+  noindex={!page}
+  bodyClass={isLegal ? 'page-legal' : ''}
+>
+  {!page && <NotFound />}
+  {page && isLegal && (
+    <div class="container container--narrow legal-head">
+      <nav class="breadcrumbs" aria-label="مسار التنقل">
+        <a href="/">الرئيسية</a>
+        <span aria-hidden="true">/</span>
+        <span>{heading}</span>
+      </nav>
+      <h1>{heading}</h1>
+    </div>
+  )}
+  {page && (
+    blocks.length ? (
+      <Blocks blocks={blocks} settings={settings} />
+    ) : (
+      <section class="section">
+        <div class="container container--narrow">
+          {!isLegal && <h1 class="page-title">{heading}</h1>}
+        </div>
+      </section>
+    )
+  )}
+</BaseLayout>

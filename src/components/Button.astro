@@ -1,0 +1,20 @@
+---
+interface Props {
+  label?: string
+  url?: string
+  style?: string
+}
+
+const { label = '', url = '', style = 'primary' } = Astro.props
+const href = (url || '').trim()
+const cleanStyle = ['primary', 'secondary', 'ghost'].includes(style) ? style : 'primary'
+const text = label || href
+// لا يُعرض الزر بلا رابط.
+if (!href) return
+---
+
+<a
+  class={`btn btn--${cleanStyle}`}
+  href={href}
+  {...(/^https?:\/\//i.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+>{text}</a>

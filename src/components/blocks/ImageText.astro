@@ -1,0 +1,35 @@
+---
+import Button from '../Button.astro'
+import { mediaAlt, mediaHeight, mediaUrl, mediaWidth, str } from '../../lib/format'
+
+interface Props {
+  value: Record<string, unknown>
+}
+
+const { value } = Astro.props
+const heading = str(value.heading)
+const text = str(value.text)
+const imageUrl = mediaUrl(value.image)
+// في RTL: «يمين» تعني أن الصورة تسبق النص بصرياً (مثل start في CMS).
+const imageOnRight = str(value.media_position) !== 'left'
+const linkUrl = str(value.link_url)
+const linkLabel = str(value.link_label)
+const hasImage = Boolean(imageUrl)
+---
+
+<section class="section">
+  <div class="container">
+    <div class:list={['imagetext', { 'imagetext--img-start': imageOnRight }]}>
+      <div class="imagetext__body">
+        {heading && <h2 class="section__title section__title--start">{heading}</h2>}
+        {text && <div class="prose" set:html={text} />}
+        {linkUrl && <Button label={linkLabel} url={linkUrl} style="primary" />}
+      </div>
+      {hasImage && (
+        <div class="imagetext__media">
+          <img src={imageUrl} alt={mediaAlt(value.image, heading)} width={mediaWidth(value.image)} height={mediaHeight(value.image)} loading="lazy" />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

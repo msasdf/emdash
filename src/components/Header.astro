@@ -1,0 +1,97 @@
+---
+import type { SiteSettings } from '../lib/site'
+
+interface Props {
+  settings: SiteSettings
+  currentPath: string
+}
+
+const { settings, currentPath } = Astro.props
+const nav = settings.nav || []
+const logo = settings.logo
+const siteName = settings.site_name
+const tagline = settings.tagline || ''
+const announcement = settings.announcement
+const showAnnouncement = Boolean(announcement && announcement.enabled && announcement.text.trim())
+
+const normalize = (input: string) => {
+  if (!input) return '/'
+  let out = input.split('?')[0].split('#')[0]
+  if (!out.startsWith('/')) out = `/${out}`
+  out = out.replace(/\/+/g, '/')
+  if (out.length > 1) out = out.replace(/\/+$/, '')
+  return out || '/'
+}
+const current = normalize(currentPath)
+
+const isActive = (url: string | undefined) => {
+  if (!url) return false
+  const target = normalize(url.replace(/^https?:\/\/[^/]+/i, ''))
+  if (target === '/') return current === '/'
+  return current === target || current.startsWith(`${target}/`)
+}
+---
+
+{showAnnouncement && (
+  <div class="announcement">
+    <span>{announcement.text}</span>
+    {announcement.link_url && announcement.link_label && (
+      <a href={announcement.link_url}>{announcement.link_label}</a>
+    )}
+  </div>
+)}
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label={siteName}>
+      {logo?.url ? <img src={logo.url} width="44" height="44" alt={logo.alt || siteName} /> : <span class="brand__mark">{siteName.slice(0, 1)}</span>}
+      <span class="brand__text">
+        <strong>{siteName}</strong>
+        {tagline && <small>{tagline}</small>}
+      </span>
+    </a>
+    {nav.length > 0 && (
+      <>
+        <button class="nav-toggle" type="button" aria-label="فتح القائمة" aria-controls="main-nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="main-nav" aria-label="التنقل الرئيسي">
+          {nav.map((item) => (
+            <a
+              href={item.url}
+              class={isActive(item.url) ? 'is-active' : undefined}
+              {...(item.target === '_blank' ? { target: '_blank', rel: 'noopener' } : {})}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </>
+    )}
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('.site-header')
+  const toggle = header?.querySelector<HTMLButtonElement>('.nav-toggle')
+  const nav = header?.querySelector<HTMLElement>('.nav')
+  if (toggle && nav) {
+    const setOpen = (open: boolean) => {
+      nav.classList.toggle('is-open', open)
+      toggle.classList.toggle('is-open', open)
+      toggle.setAttribute('aria-expanded', String(open))
+      toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة')
+    }
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')))
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)))
+    document.addEventListener('click', (e) => {
+      if (header && !header.contains(e.target as Node)) setOpen(false)
+    })
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    })
+    window.matchMedia('(min-width: 721px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false)
+    })
+  }
+</script>

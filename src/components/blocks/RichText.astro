@@ -1,0 +1,21 @@
+---
+import { str } from '../../lib/format'
+
+interface Props {
+  value: Record<string, unknown>
+}
+
+const { value } = Astro.props
+const heading = str(value.heading)
+const content = str(value.content)
+const width = str(value.width) === 'normal' ? 'normal' : 'narrow'
+---
+
+{content && (
+  <section class="section">
+    <div class:list={['container', { 'container--narrow': width !== 'normal' }]}>
+      {heading && <h2 class="section__title section__title--start">{heading}</h2>}
+      <div class="prose" set:html={content} />
+    </div>
+  </section>
+)}

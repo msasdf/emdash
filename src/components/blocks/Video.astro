@@ -1,0 +1,126 @@
+---
+import { mediaAlt, mediaUrl, str, truthy } from '../../lib/format'
+import { youtubeId, youtubeThumb } from '../../lib/youtube'
+
+interface Props {
+  value: Record<string, unknown>
+  eager?: boolean
+}
+
+const { value, eager = false } = Astro.props
+const id = youtubeId(str(value.url))
+
+const ratioMap: Record<string, string> = {
+  '16:9': 'r169',
+  '9:16': 'r916',
+  '1:1': 'r11',
+  '4:3': 'r43',
+}
+const ratio = ratioMap[str(value.aspect_ratio)] ?? 'r169'
+const width = ['content', 'narrow', 'wide'].includes(str(value.width)) ? str(value.width) : 'content'
+const posterUrl = mediaUrl(value.poster)
+const poster = posterUrl || (id ? youtubeThumb(id) : '')
+const posterAlt = mediaAlt(value.poster, str(value.title) || 'فيديو')
+const autoplay = truthy(value.autoplay)
+const controls = value.controls === undefined || value.controls === null ? true : truthy(value.controls)
+const loop = truthy(value.loop)
+const privacy = value.privacy_mode === undefined || value.privacy_mode === null ? true : truthy(value.privacy_mode)
+const rawStart = Number(str(value.start_at))
+const startAt = Number.isFinite(rawStart) && rawStart > 0 ? Math.floor(rawStart) : 0
+const title = str(value.title) || 'مقطع فيديو'
+---
+
+{id && (
+  <section class="section video-section">
+    <div class={`container video-container video-container--${width}`}>
+      {str(value.title) && <h2 class="section__title section__title--start video__title">{str(value.title)}</h2>}
+      <figure
+        class={`video video--${ratio}`}
+        data-video
+        data-video-id={id}
+        data-autoplay={autoplay ? '1' : '0'}
+        data-controls={controls ? '1' : '0'}
+        data-loop={loop ? '1' : '0'}
+        data-start={String(startAt)}
+        data-privacy={privacy ? '1' : '0'}
+      >
+        <button class="video__facade" type="button" aria-label={`تشغيل ${title}`} data-video-play>
+          {poster && <img src={poster} alt={posterAlt} loading={eager ? 'eager' : 'lazy'} decoding="async" {...(eager ? { fetchpriority: 'high' } : {})} />}
+          <span class="video__play" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
+          </span>
+        </button>
+        {str(value.caption) && <figcaption class="video__caption">{str(value.caption)}</figcaption>}
+      </figure>
+    </div>
+  </section>
+)}
+
+<script>
+  const buildSrc = (figure: HTMLElement, startManually: boolean) => {
+    const id = figure.dataset.videoId || ''
+    const privacy = figure.dataset.privacy === '1'
+    const controls = figure.dataset.controls !== '0'
+    const loop = figure.dataset.loop === '1'
+    const autoplay = figure.dataset.autoplay === '1'
+    const start = Number(figure.dataset.start || 0)
+
+    const params = new URLSearchParams()
+    params.set('rel', '0')
+    params.set('playsinline', '1')
+    params.set('controls', controls ? '1' : '0')
+    if (start > 0) params.set('start', String(start))
+
+    if (startManually) {
+      params.set('autoplay', '1')
+    } else {
+      params.set('autoplay', '1')
+      params.set('mute', '1')
+    }
+    if (loop || (autoplay && !startManually)) {
+      params.set('loop', '1')
+      params.set('playlist', id)
+    }
+
+    return `https://${privacy ? 'www.youtube-nocookie.com' : 'www.youtube.com'}/embed/${id}?${params.toString()}`
+  }
+
+  const mount = (figure: HTMLElement, startManually: boolean) => {
+    if (figure.classList.contains('is-playing')) return
+    const facade = figure.querySelector<HTMLButtonElement>('[data-video-play]')
+    if (!facade) return
+    const iframe = document.createElement('iframe')
+    iframe.src = buildSrc(figure, startManually)
+    iframe.title = figure.querySelector('.video__caption')?.textContent?.trim() || 'فيديو'
+    iframe.loading = 'lazy'
+    iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share'
+    iframe.allowFullscreen = true
+    iframe.setAttribute('frameborder', '0')
+    figure.classList.add('is-playing')
+    facade.replaceWith(iframe)
+  }
+
+  const figures = Array.from(document.querySelectorAll<HTMLElement>('[data-video]'))
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  figures.forEach((figure) => {
+    const facade = figure.querySelector<HTMLButtonElement>('[data-video-play]')
+    facade?.addEventListener('click', () => mount(figure, true))
+
+    if (figure.dataset.autoplay === '1' && !reduceMotion && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              mount(figure, false)
+              observer.disconnect()
+              observer.disconnect()
+            }
+          })
+        },
+        { rootMargin: '200px 0px', threshold: 0.35 },
+      )
+      observer.observe(figure)
+    }
+  })
+</script>

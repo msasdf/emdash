@@ -1,0 +1,19 @@
+---
+import { str } from '../../lib/format'
+
+interface Props {
+  value: Record<string, unknown>
+}
+
+const { value } = Astro.props
+const text = str(value.text)
+const raw = str(value.variant) || str(value.type)
+const allowed = ['updated', 'info', 'warning', 'success']
+const variant = allowed.includes(raw) ? raw : 'info'
+---
+
+{text && (
+  <aside class={`notice notice--${variant}`} role="note">
+    <p>{variant === 'updated' ? <strong>{text}</strong> : text}</p>
+  </aside>
+)}

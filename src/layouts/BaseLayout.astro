@@ -1,0 +1,138 @@
+---
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { siteOrigin, type SiteSettings } from '../lib/site'
+import '../styles/global.css'
+
+interface Props {
+  settings: SiteSettings
+  path: string
+  title?: string
+  description?: string
+  canonical?: string
+  robots?: string[]
+  noindex?: boolean
+  bodyClass?: string
+  jsonLd?: unknown[]
+}
+
+const { settings, path, title, description, robots, noindex = false, bodyClass = '', jsonLd = [] } = Astro.props
+
+const siteName = settings.site_name
+const origin = siteOrigin(Astro.url.origin)
+const pageTitle = title || siteName
+const desc = description || settings.description || settings.tagline || ''
+const normalizeForUrl = (input: string) => (input === '/' ? '/' : input.replace(/\/+$/, '') + '/')
+const canonicalUrl = Astro.props.canonical || `${origin}${normalizeForUrl(path || '/')}`
+const robotsContent = noindex ? 'noindex, nofollow' : (robots && robots.length ? robots : ['index', 'follow']).join(', ')
+const ogImage = settings.og_image?.url ? `${origin}${settings.og_image.url}` : ''
+const ogTitle = pageTitle
+const ogDescription = desc
+const themeColor = '#050505'
+const faviconUrl = settings.favicon?.url || '/favicon.svg'
+const faviconType = /\.svg(\?|$)/i.test(faviconUrl) ? 'image/svg+xml' : 'image/png'
+// Google Tag Manager للواجهة فقط (حاوية فيها GA4 والبكسلات)؛ يمكن تعطيلها بضبط PUBLIC_GTM_ID فارغاً.
+const gtmId = import.meta.env.PUBLIC_GTM_ID ?? 'GTM-K3DDGNHX'
+
+const siteGraph = jsonLd.length
+  ? jsonLd
+  : [
+      {
+        '@context': 'https://schema.org',
+        '@graph': [
+          { '@type': ['Person', 'Organization'], '@id': `${origin}/#person`, name: siteName },
+          {
+            '@type': 'WebSite',
+            '@id': `${origin}/#website`,
+            url: `${origin}/`,
+            name: siteName,
+            publisher: { '@id': `${origin}/#person` },
+            inLanguage: 'ar',
+          },
+          {
+            '@type': 'WebPage',
+            '@id': `${origin}/#webpage`,
+            url: canonicalUrl,
+            name: pageTitle,
+            description: desc,
+            isPartOf: { '@id': `${origin}/#website` },
+            inLanguage: 'ar',
+          },
+        ],
+      },
+    ]
+const jsonLdSafe = siteGraph.map((item) => JSON.stringify(item).replace(/</g, '\\u003c'))
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {desc && <meta name="description" content={desc} />}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content={robotsContent} />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="icon" href={faviconUrl} type={faviconType} />
+    <link rel="alternate" hreflang="ar" href={canonicalUrl} />
+    <link rel="preload" href="/fonts/noto-sans-arabic-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/noto-sans-arabic-600.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={ogTitle} />
+    {ogDescription && <meta property="og:description" content={ogDescription} />}
+    <meta property="og:url" content={canonicalUrl} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    {ogDescription && <meta name="twitter:description" content={ogDescription} />}
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    {jsonLdSafe.map((json) => (
+      <script type="application/ld+json" set:html={json} />
+    ))}
+    {gtmId && (
+      <script is:inline define:vars={{ gtmId }}>
+        ;(function (w, d) {
+          w.dataLayer = w.dataLayer || []
+          var loaded = false
+          function load() {
+            if (loaded) return
+            loaded = true
+            w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' })
+            var f = d.getElementsByTagName('script')[0], j = d.createElement('script')
+            j.async = true
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId
+            f.parentNode.insertBefore(j, f)
+          }
+          if ('requestIdleCallback' in w) w.requestIdleCallback(load, { timeout: 1500 })
+          else setTimeout(load, 1500)
+          var events = ['pointerdown', 'keydown', 'scroll', 'touchstart']
+          for (var n = 0; n < events.length; n++) {
+            w.addEventListener(events[n], load, { once: true, passive: true })
+          }
+        })(window, document)
+      </script>
+    )}
+  </head>
+  <body class={bodyClass}>
+    {gtmId && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+          title="Google Tag Manager"
+        ></iframe>
+      </noscript>
+    )}
+    <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+    <Header settings={settings} currentPath={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer settings={settings} />
+  </body>
+</html>

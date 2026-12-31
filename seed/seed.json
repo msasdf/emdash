@@ -1,940 +1,1046 @@
 {
-	"$schema": "https://emdashcms.com/seed.schema.json",
-	"version": "1",
-	"meta": {
-		"name": "Blog Starter",
-		"description": "A blog with posts and pages",
-		"author": "EmDash"
-	},
-	"settings": {
-		"title": "My Blog",
-		"tagline": "Thoughts on building for the web"
-	},
-	"collections": [
-		{
-			"slug": "posts",
-			"label": "Posts",
-			"labelSingular": "Post",
-			"urlPattern": "/posts/{slug}",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
-			"commentsEnabled": true,
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Title",
-					"type": "string",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "featured_image",
-					"label": "Featured Image",
-					"type": "image"
-				},
-				{
-					"slug": "content",
-					"label": "Content",
-					"type": "portableText",
-					"searchable": true
-				},
-				{
-					"slug": "excerpt",
-					"label": "Excerpt",
-					"type": "text"
-				}
-			]
-		},
-		{
-			"slug": "pages",
-			"label": "Pages",
-			"labelSingular": "Page",
-			"urlPattern": "/pages/{slug}",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
-			"fields": [
-				{
-					"slug": "title",
-					"label": "Title",
-					"type": "string",
-					"required": true,
-					"searchable": true
-				},
-				{
-					"slug": "content",
-					"label": "Content",
-					"type": "portableText",
-					"searchable": true
-				}
-			]
-		}
-	],
-	"taxonomies": [
-		{
-			"name": "category",
-			"label": "Categories",
-			"labelSingular": "Category",
-			"hierarchical": true,
-			"collections": ["posts"],
-			"terms": [
-				{
-					"slug": "development",
-					"label": "Development"
-				},
-				{
-					"slug": "design",
-					"label": "Design"
-				},
-				{
-					"slug": "notes",
-					"label": "Notes"
-				}
-			]
-		},
-		{
-			"name": "tag",
-			"label": "Tags",
-			"labelSingular": "Tag",
-			"hierarchical": false,
-			"collections": ["posts"],
-			"terms": [
-				{
-					"slug": "webdev",
-					"label": "Web Development"
-				},
-				{
-					"slug": "opinion",
-					"label": "Opinion"
-				},
-				{
-					"slug": "tools",
-					"label": "Tools"
-				},
-				{
-					"slug": "creativity",
-					"label": "Creativity"
-				}
-			]
-		}
-	],
-	"bylines": [
-		{
-			"id": "byline-editorial",
-			"slug": "emdash-editorial",
-			"displayName": "EmDash Editorial"
-		},
-		{
-			"id": "byline-guest",
-			"slug": "guest-contributor",
-			"displayName": "Guest Contributor",
-			"isGuest": true
-		}
-	],
-	"menus": [
-		{
-			"name": "primary",
-			"label": "Primary Navigation",
-			"items": [
-				{
-					"type": "custom",
-					"label": "Home",
-					"url": "/"
-				},
-				{
-					"type": "custom",
-					"label": "About",
-					"url": "/pages/about"
-				},
-				{
-					"type": "custom",
-					"label": "Posts",
-					"url": "/posts"
-				}
-			]
-		}
-	],
-	"widgetAreas": [
-		{
-			"name": "sidebar",
-			"label": "Sidebar",
-			"description": "Widget area displayed on single post pages",
-			"widgets": [
-				{
-					"type": "component",
-					"componentId": "core:search",
-					"title": "Search"
-				},
-				{
-					"type": "component",
-					"componentId": "core:categories",
-					"title": "Categories"
-				},
-				{
-					"type": "component",
-					"componentId": "core:tags",
-					"title": "Tags"
-				},
-				{
-					"type": "component",
-					"componentId": "core:recent-posts",
-					"title": "Recent Posts",
-					"props": {
-						"count": 5,
-						"showDate": true
-					}
-				},
-				{
-					"type": "component",
-					"componentId": "core:archives",
-					"title": "Archives",
-					"props": {
-						"type": "monthly",
-						"limit": 6
-					}
-				}
-			]
-		},
-		{
-			"name": "footer",
-			"label": "Footer",
-			"description": "Widget area displayed in the site footer",
-			"widgets": [
-				{
-					"type": "content",
-					"title": "About",
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "A blog about software, design, and the occasional stray thought.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						}
-					]
-				}
-			]
-		}
-	],
-	"sections": [
-		{
-			"slug": "newsletter-signup",
-			"title": "Newsletter Signup",
-			"description": "A call-to-action block for newsletter subscriptions",
-			"keywords": ["newsletter", "subscribe", "email", "cta"],
-			"source": "theme",
-			"content": [
-				{
-					"_type": "block",
-					"style": "h3",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Stay in the loop",
-							"_key": "k1"
-						}
-					],
-					"_key": "k0"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Get notified when new posts are published. No spam, unsubscribe anytime.",
-							"_key": "k3"
-						}
-					],
-					"_key": "k2"
-				}
-			]
-		},
-		{
-			"slug": "about-author",
-			"title": "About the Author",
-			"description": "Brief author bio for use in posts or pages",
-			"keywords": ["author", "bio", "about"],
-			"source": "theme",
-			"content": [
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "A software developer who writes about building things on the web. Based somewhere with good coffee and reliable internet.",
-							"_key": "k1"
-						}
-					],
-					"_key": "k0"
-				}
-			]
-		}
-	],
-	"content": {
-		"pages": [
-			{
-				"id": "about",
-				"slug": "about",
-				"status": "published",
-				"data": {
-					"title": "About",
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "A place for writing about software, design, and the occasional stray thought. No posting schedule, no newsletter funnel. Just things I wanted to write down.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Built with Astro and EmDash. The source is open if you want to see how it works.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						}
-					]
-				}
-			}
-		],
-		"posts": [
-			{
-				"id": "post-1",
-				"slug": "building-for-the-long-term",
-				"status": "published",
-				"data": {
-					"title": "Building for the Long Term",
-					"excerpt": "The frameworks will change. The databases will change. What survives is the clarity of your thinking.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200&h=800&fit=crop",
-							"alt": "Code on a monitor in a dark room",
-							"filename": "building-long-term.jpg"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Every few years the industry collectively decides that everything we've been doing is wrong and there's a better way. New frameworks, new paradigms, new build tools. The churn is relentless, and if you're not careful, you spend more time migrating than building.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "I've been writing software long enough to have seen several of these cycles. jQuery to Backbone to Angular to React to whatever comes next. Each transition felt urgent at the time. Looking back, the things that actually mattered were rarely about the framework.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "What survives",
-									"_key": "k5"
-								}
-							],
-							"_key": "k4"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Clean data models survive. Clear boundaries between systems survive. Good naming survives. The decision to keep things simple when you could have made them clever - that definitely survives.",
-									"_key": "k7"
-								}
-							],
-							"_key": "k6"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "What doesn't survive is code that was written to impress, abstractions built for problems that never materialized, and architectures designed around a framework's opinions rather than the domain's reality.",
-									"_key": "k9"
-								}
-							],
-							"_key": "k8"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The best code I've written is boring. It reads like prose, does one thing well, and doesn't require a PhD in category theory to understand. The worst code I've written was technically impressive at the time.",
-									"_key": "k11"
-								}
-							],
-							"_key": "k10"
-						}
-					]
-				},
-				"bylines": [
-					{
-						"byline": "byline-editorial"
-					},
-					{
-						"byline": "byline-guest",
-						"roleLabel": "Guest essay"
-					}
-				],
-				"taxonomies": {
-					"category": ["development"],
-					"tag": ["opinion"]
-				}
-			},
-			{
-				"id": "post-2",
-				"slug": "the-case-for-static",
-				"status": "published",
-				"data": {
-					"title": "The Case for Static",
-					"excerpt": "Static sites aren't a step backwards. They're what you get when you take performance and simplicity seriously.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=800&fit=crop",
-							"alt": "Laptop and coffee on a wooden table",
-							"filename": "case-for-static.jpg"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "There's a certain irony in the fact that the web started static, went dynamic, and is now swinging back toward static again. But the static sites of today aren't the hand-coded HTML pages of 1998. They're generated, optimized, and deployed to edge networks that serve them in milliseconds.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The pitch for server-rendered everything was compelling: dynamic content, personalization, real-time data. But most sites don't need most of that most of the time. A blog post doesn't need to be rendered on every request. A product page doesn't change every second.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The performance argument",
-									"_key": "k5"
-								}
-							],
-							"_key": "k4"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "A static file served from a CDN is as fast as the web gets. No cold starts, no database queries, no server-side rendering overhead. The Time to First Byte is essentially the network latency to your nearest edge node. You can't beat physics.",
-									"_key": "k7"
-								}
-							],
-							"_key": "k6"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "And when you do need dynamic behavior, you can add it surgically. An island of interactivity in a sea of static HTML. The best of both worlds, without paying the cost of either at all times.",
-									"_key": "k9"
-								}
-							],
-							"_key": "k8"
-						}
-					]
-				},
-				"bylines": [
-					{
-						"byline": "byline-editorial"
-					}
-				],
-				"taxonomies": {
-					"category": ["development"],
-					"tag": ["webdev", "opinion"]
-				}
-			},
-			{
-				"id": "post-3",
-				"slug": "learning-in-public",
-				"status": "published",
-				"data": {
-					"title": "Learning in Public",
-					"excerpt": "Writing about what you're learning is the fastest way to find out what you don't actually understand.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1432821596592-e2c18b78144f?w=1200&h=800&fit=crop",
-							"alt": "Notebook and pen on a desk",
-							"filename": "learning-in-public.jpg"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "I started writing about things I was learning not because I had anything original to say, but because I kept forgetting what I'd figured out. The blog posts were notes to my future self, published publicly more out of laziness than courage.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "What I didn't expect was how much the writing itself would accelerate the learning. There's a particular kind of clarity that comes from trying to explain something to someone else. The gaps in your understanding, which you can happily ignore when the knowledge lives only in your head, become painfully obvious when you try to put it into sentences.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The fear of being wrong",
-									"_key": "k5"
-								}
-							],
-							"_key": "k4"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The biggest barrier isn't time or writing skill. It's the fear of publishing something that turns out to be wrong. But here's the thing: being wrong publicly is one of the most efficient ways to learn. Someone will correct you, often kindly, and you'll remember that correction forever.",
-									"_key": "k7"
-								}
-							],
-							"_key": "k6"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The posts that helped me most weren't written by experts. They were written by people one step ahead of me on the same path, in language that hadn't yet been polished into abstraction. There's a place for that kind of writing, and it's more valuable than most people realize.",
-									"_key": "k9"
-								}
-							],
-							"_key": "k8"
-						}
-					]
-				},
-				"taxonomies": {
-					"category": ["notes"],
-					"tag": ["opinion"]
-				}
-			},
-			{
-				"id": "post-4",
-				"slug": "small-tools-big-impact",
-				"status": "published",
-				"data": {
-					"title": "Small Tools, Big Impact",
-					"excerpt": "The best developer tools do one thing well and get out of your way. A love letter to focused software.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1575026615908-666710ae5e47?w=1200&h=800&fit=crop",
-							"alt": "Wrenches and hand tools hanging on a workshop wall",
-							"filename": "small-tools.jpg"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "There's a class of software that doesn't get enough appreciation. Not the frameworks or the platforms or the IDEs, but the small, sharp tools that solve one problem so well you stop thinking about them. They become invisible, which is the highest compliment you can pay a tool.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "I'm talking about things like ripgrep, which searches code so fast it changed how I think about searching. Or jq, which makes JSON feel like a first-class data format in the terminal. Or curl, which has been quietly powering the internet's plumbing for decades.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The Unix philosophy, revisited",
-									"_key": "k5"
-								}
-							],
-							"_key": "k4"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Do one thing well. The advice is old enough to be a cliche, but the best modern tools still follow it. They don't try to be platforms. They don't have plugin ecosystems or configuration languages or startup wizards. They do their job and they compose with other tools that do theirs.",
-									"_key": "k7"
-								}
-							],
-							"_key": "k6"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The temptation is always to add more. One more feature, one more option, one more integration. But every addition is a decision someone has to make, a path through the code that has to be maintained, a thing that can break. The best tools resist this. They stay small, and in staying small, they stay reliable.",
-									"_key": "k9"
-								}
-							],
-							"_key": "k8"
-						}
-					]
-				},
-				"taxonomies": {
-					"category": ["development"],
-					"tag": ["tools"]
-				}
-			},
-			{
-				"id": "post-5",
-				"slug": "designing-with-constraints",
-				"status": "published",
-				"data": {
-					"title": "Designing with Constraints",
-					"excerpt": "Limitations aren't obstacles to creativity. They're the structure that makes creativity possible.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=1200&h=800&fit=crop",
-							"alt": "Pencils and design tools on a desk",
-							"filename": "designing-with-constraints.jpg"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Give a designer a blank canvas and unlimited time, and they'll often produce something mediocre. Give them a tight brief, a small screen, and a deadline, and they'll surprise you. This isn't a paradox - it's how creativity actually works.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Constraints force decisions. When you can't use more than two typefaces, you have to choose carefully. When the page has to load in under a second, every element earns its place. When the interface has to work on a 320px screen, you discover what's truly essential.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Embracing the box",
-									"_key": "k5"
-								}
-							],
-							"_key": "k4"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The web itself is a constraint. HTML flows in one direction. CSS has a box model. Browsers have viewport sizes and font rendering quirks. You can fight these constraints or you can work with them, and the results are dramatically different.",
-									"_key": "k7"
-								}
-							],
-							"_key": "k6"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The designs I admire most don't look like they were forced through a framework. They look like they grew naturally from the medium, respecting its grain rather than working against it. That only happens when you treat constraints as creative partners rather than enemies.",
-									"_key": "k9"
-								}
-							],
-							"_key": "k8"
-						}
-					]
-				},
-				"taxonomies": {
-					"category": ["design"],
-					"tag": ["creativity"]
-				}
-			},
-			{
-				"id": "post-6",
-				"slug": "a-weekend-with-a-side-project",
-				"status": "published",
-				"data": {
-					"title": "A Weekend with a Side Project",
-					"excerpt": "No stakeholders, no deadlines, no Jira tickets. Just you and a dumb idea that might turn into something.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1200&h=800&fit=crop",
-							"alt": "Code on a screen with a dark theme",
-							"filename": "weekend-side-project.jpg"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Saturday morning. Coffee's made, the house is quiet, and I've got an idea that's been nagging at me all week. Not a good idea, necessarily - just a persistent one. A small tool that does a thing I keep doing manually. How hard could it be?",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "This is the best kind of programming. No requirements document, no sprint planning, no pull request reviews. Just a text editor and a problem. The freedom to make terrible architectural decisions, rewrite everything twice, and follow tangents that turn out to be dead ends.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Why side projects matter",
-									"_key": "k5"
-								}
-							],
-							"_key": "k4"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Side projects are where you learn things your day job would never teach you. Not because the problems are harder, but because you're free to take risks. Try a language you've never used. Build something without a framework. Deploy to a platform you've only read about. The stakes are zero, which makes the learning maximum.",
-									"_key": "k7"
-								}
-							],
-							"_key": "k6"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "By Sunday evening, the thing sort of works. It's rough, the error handling is nonexistent, and the README is a single sentence. But it solves the problem I set out to solve, and I learned three things I didn't know on Friday. Not a bad weekend.",
-									"_key": "k9"
-								}
-							],
-							"_key": "k8"
-						}
-					]
-				},
-				"taxonomies": {
-					"category": ["development"],
-					"tag": ["creativity"]
-				}
-			},
-			{
-				"id": "post-7",
-				"slug": "notes-on-simplicity",
-				"status": "published",
-				"data": {
-					"title": "Notes on Simplicity",
-					"excerpt": "Simplicity isn't the absence of complexity. It's the result of understanding a problem well enough to solve it cleanly.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1559051668-e1fa58f25786?w=1200&h=800&fit=crop",
-							"alt": "Geometric pattern carved into white paper",
-							"filename": "notes-on-simplicity.jpg"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Every piece of software starts simple. A few files, a clear purpose, a small surface area. Then features get added, edge cases get handled, and before long you're looking at something that requires a diagram to understand. This isn't inevitable, but it takes discipline to prevent.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The hard part of simplicity isn't the initial design. It's the ongoing resistance to complication. Every feature request, every bug fix, every refactor is an opportunity to add complexity. Saying no is the most important design skill, and the least celebrated.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Removing as a feature",
-									"_key": "k5"
-								}
-							],
-							"_key": "k4"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The best version of a product often has fewer features than the previous one. Not because features were missing, but because someone had the courage to remove things that weren't earning their keep. Every feature has a cost - in maintenance, in cognitive load, in the weight of the interface.",
-									"_key": "k7"
-								}
-							],
-							"_key": "k6"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Simplicity is a practice, not a destination. You never arrive at simple. You just keep asking: is this necessary? Could this be clearer? Is there a way to solve this problem by removing something instead of adding something? The answer is yes more often than you'd expect.",
-									"_key": "k9"
-								}
-							],
-							"_key": "k8"
-						}
-					]
-				},
-				"taxonomies": {
-					"category": ["notes"],
-					"tag": ["opinion"]
-				}
-			},
-			{
-				"id": "post-draft",
-				"slug": "work-in-progress",
-				"status": "draft",
-				"data": {
-					"title": "Work in Progress",
-					"excerpt": "This post is still being written.",
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "This is a draft post that won't appear in the public listing.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						}
-					]
-				}
-			}
-		]
-	}
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "شبكة لبيب العقارية",
+    "description": "نسخة EmDash من تصميم ومحتوى ومكوّنات lbeeb.net",
+    "author": "Lbeeb"
+  },
+  "settings": {
+    "title": "شبكة لبيب العقارية",
+    "tagline": "هندسة صفقات عقارية",
+    "seo": {
+      "title": "شبكة لبيب العقارية",
+      "description": "شبكة لبيب العقارية — وساطة وتسويق عقاري مرخّص من الهيئة العامة للعقار بالمدينة المنورة. شريكك الموثوق في تنفيذ أفضل صفقة عقارية."
+    }
+  },
+  "blockTypes": [
+    {
+      "slug": "hero",
+      "label": "واجهة رئيسية (Hero)",
+      "description": "عنوان ونص وصورة وشعار وأزرار وروابط المتاجر",
+      "icon": "sparkle",
+      "category": "التخطيط",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "eyebrow",
+              "label": "سطر تمهيدي",
+              "type": "text"
+            },
+            {
+              "slug": "heading",
+              "label": "العنوان الرئيسي",
+              "type": "string",
+              "required": true
+            },
+            {
+              "slug": "subheading",
+              "label": "النص التعريفي",
+              "type": "text"
+            },
+            {
+              "slug": "image",
+              "label": "الصورة/الشعار",
+              "type": "image"
+            },
+            {
+              "slug": "buttons",
+              "label": "الأزرار",
+              "type": "repeater",
+              "validation": {
+                "subFields": [
+                  {
+                    "slug": "label",
+                    "label": "النص",
+                    "type": "string"
+                  },
+                  {
+                    "slug": "url",
+                    "label": "الرابط",
+                    "type": "url"
+                  },
+                  {
+                    "slug": "style",
+                    "label": "الطراز",
+                    "type": "select",
+                    "options": [
+                      "primary",
+                      "secondary",
+                      "ghost"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "slug": "show_app_badges",
+              "label": "إظهار روابط متاجر التطبيقات",
+              "type": "boolean"
+            },
+            {
+              "slug": "align",
+              "label": "المحاذاة",
+              "type": "select",
+              "validation": {
+                "options": [
+                  "center",
+                  "start"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "features",
+      "label": "المزايا والخدمات",
+      "description": "بطاقات بأيقونات (عمودان أو ثلاثة)",
+      "icon": "squares-four",
+      "category": "المحتوى",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "heading",
+              "label": "العنوان",
+              "type": "string"
+            },
+            {
+              "slug": "intro",
+              "label": "مقدمة",
+              "type": "text"
+            },
+            {
+              "slug": "columns",
+              "label": "عدد الأعمدة",
+              "type": "select",
+              "validation": {
+                "options": [
+                  "2",
+                  "3"
+                ]
+              }
+            },
+            {
+              "slug": "items",
+              "label": "البطاقات",
+              "type": "repeater",
+              "validation": {
+                "subFields": [
+                  {
+                    "slug": "icon",
+                    "label": "الأيقونة",
+                    "type": "select",
+                    "options": [
+                      "home",
+                      "shield",
+                      "chart",
+                      "users",
+                      "clock",
+                      "check",
+                      "star",
+                      "phone",
+                      "document",
+                      "key",
+                      "location",
+                      "sparkles"
+                    ]
+                  },
+                  {
+                    "slug": "title",
+                    "label": "العنوان",
+                    "type": "string"
+                  },
+                  {
+                    "slug": "text",
+                    "label": "النص",
+                    "type": "text"
+                  },
+                  {
+                    "slug": "url",
+                    "label": "رابط (اختياري)",
+                    "type": "url"
+                  },
+                  {
+                    "slug": "link_label",
+                    "label": "نص الرابط (اختياري)",
+                    "type": "string"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "steps",
+      "label": "خطوات العمل",
+      "description": "خطوات مرقّمة",
+      "icon": "list-numbers",
+      "category": "المحتوى",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "heading",
+              "label": "العنوان",
+              "type": "string"
+            },
+            {
+              "slug": "intro",
+              "label": "مقدمة",
+              "type": "text"
+            },
+            {
+              "slug": "items",
+              "label": "الخطوات",
+              "type": "repeater",
+              "validation": {
+                "subFields": [
+                  {
+                    "slug": "title",
+                    "label": "العنوان",
+                    "type": "string"
+                  },
+                  {
+                    "slug": "text",
+                    "label": "النص",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "faq",
+      "label": "الأسئلة الشائعة",
+      "description": "أسئلة قابلة للفتح",
+      "icon": "question",
+      "category": "المحتوى",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "heading",
+              "label": "العنوان",
+              "type": "string"
+            },
+            {
+              "slug": "intro",
+              "label": "مقدمة",
+              "type": "text"
+            },
+            {
+              "slug": "items",
+              "label": "الأسئلة",
+              "type": "repeater",
+              "validation": {
+                "subFields": [
+                  {
+                    "slug": "question",
+                    "label": "السؤال",
+                    "type": "string"
+                  },
+                  {
+                    "slug": "answer",
+                    "label": "الجواب",
+                    "type": "text"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cta",
+      "label": "دعوة لاتخاذ إجراء (CTA)",
+      "description": "بطاقة بزرّين (ذهبي أو أخضر)",
+      "icon": "megaphone",
+      "category": "المحتوى",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "heading",
+              "label": "العنوان",
+              "type": "string"
+            },
+            {
+              "slug": "text",
+              "label": "النص",
+              "type": "text"
+            },
+            {
+              "slug": "buttons",
+              "label": "الأزرار",
+              "type": "repeater",
+              "validation": {
+                "subFields": [
+                  {
+                    "slug": "label",
+                    "label": "النص",
+                    "type": "string"
+                  },
+                  {
+                    "slug": "url",
+                    "label": "الرابط",
+                    "type": "url"
+                  },
+                  {
+                    "slug": "style",
+                    "label": "الطراز",
+                    "type": "select",
+                    "options": [
+                      "primary",
+                      "secondary",
+                      "ghost"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "slug": "variant",
+              "label": "الطراز",
+              "type": "select",
+              "validation": {
+                "options": [
+                  "gold",
+                  "green"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "notice",
+      "label": "تنبيه",
+      "description": "شريط بارز (تاريخ تحديث أو ملاحظة)",
+      "icon": "info",
+      "category": "المحتوى",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "text",
+              "label": "النص",
+              "type": "text"
+            },
+            {
+              "slug": "variant",
+              "label": "النوع",
+              "type": "select",
+              "validation": {
+                "options": [
+                  "updated",
+                  "info",
+                  "warning",
+                  "success"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rich_text",
+      "label": "نص منسّق",
+      "description": "محتوى HTML منسّق (سياسات ونحوها)",
+      "icon": "text-aa",
+      "category": "المحتوى",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "heading",
+              "label": "العنوان",
+              "type": "string"
+            },
+            {
+              "slug": "content",
+              "label": "المحتوى (HTML)",
+              "type": "text"
+            },
+            {
+              "slug": "width",
+              "label": "العرض",
+              "type": "select",
+              "validation": {
+                "options": [
+                  "narrow",
+                  "normal"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "image_text",
+      "label": "صورة ونص",
+      "description": "صورة إلى جانب نص مع زر اختياري",
+      "icon": "image",
+      "category": "المحتوى",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "heading",
+              "label": "العنوان",
+              "type": "string"
+            },
+            {
+              "slug": "text",
+              "label": "النص (HTML)",
+              "type": "text"
+            },
+            {
+              "slug": "image",
+              "label": "الصورة",
+              "type": "image"
+            },
+            {
+              "slug": "media_position",
+              "label": "موضع الصورة",
+              "type": "select",
+              "validation": {
+                "options": [
+                  "right",
+                  "left"
+                ]
+              }
+            },
+            {
+              "slug": "link_url",
+              "label": "رابط الزر",
+              "type": "url"
+            },
+            {
+              "slug": "link_label",
+              "label": "نص الزر",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "video",
+      "label": "فيديو",
+      "description": "فيديو يوتيوب (عادي أو Shorts) بتحميل كسول",
+      "icon": "play",
+      "category": "المحتوى",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "url",
+              "label": "رابط يوتيوب",
+              "type": "text"
+            },
+            {
+              "slug": "title",
+              "label": "عنوان الفيديو (اختياري)",
+              "type": "text"
+            },
+            {
+              "slug": "caption",
+              "label": "تعليق تحت الفيديو (اختياري)",
+              "type": "text"
+            },
+            {
+              "slug": "aspect_ratio",
+              "label": "نسبة الأبعاد",
+              "type": "select",
+              "validation": {
+                "options": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3"
+                ]
+              }
+            },
+            {
+              "slug": "width",
+              "label": "العرض",
+              "type": "select",
+              "validation": {
+                "options": [
+                  "content",
+                  "narrow",
+                  "wide"
+                ]
+              }
+            },
+            {
+              "slug": "autoplay",
+              "label": "تشغيل تلقائي صامت عند الظهور",
+              "type": "boolean"
+            },
+            {
+              "slug": "controls",
+              "label": "إظهار أدوات التحكم",
+              "type": "boolean"
+            },
+            {
+              "slug": "loop",
+              "label": "تكرار الفيديو",
+              "type": "boolean"
+            },
+            {
+              "slug": "start_at",
+              "label": "بدء التشغيل من الثانية",
+              "type": "number"
+            },
+            {
+              "slug": "privacy_mode",
+              "label": "وضع الخصوصية المتقدم",
+              "type": "boolean"
+            },
+            {
+              "slug": "poster",
+              "label": "صورة الغلاف (اختياري)",
+              "type": "image"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "slug": "pages",
+      "label": "الصفحات",
+      "labelSingular": "صفحة",
+      "description": "صفحات الموقع ومكوّناتها",
+      "icon": "file-text",
+      "titleField": "title",
+      "urlPattern": "/{slug}",
+      "routable": true,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "العنوان",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "seo_title",
+          "label": "عنوان SEO",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "وصف SEO",
+          "type": "text"
+        },
+        {
+          "slug": "layout",
+          "label": "المكوّنات",
+          "type": "blocks",
+          "validation": {
+            "allowedTypes": [
+              "hero",
+              "features",
+              "steps",
+              "faq",
+              "cta",
+              "notice",
+              "rich_text",
+              "image_text",
+              "video"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "site_settings",
+      "label": "إعدادات الموقع",
+      "labelSingular": "إعدادات الموقع",
+      "description": "القوائم والتواصل والتذييل والإعلان وروابط المتاجر",
+      "icon": "gear",
+      "titleField": "description",
+      "routable": false,
+      "supports": [],
+      "fields": [
+        {
+          "slug": "description",
+          "label": "وصف الموقع",
+          "type": "text"
+        },
+        {
+          "slug": "footer_text",
+          "label": "نص التذييل",
+          "type": "text"
+        },
+        {
+          "slug": "phone",
+          "label": "الهاتف",
+          "type": "string"
+        },
+        {
+          "slug": "email",
+          "label": "البريد",
+          "type": "string"
+        },
+        {
+          "slug": "whatsapp",
+          "label": "واتساب (رقم دولي أو رابط)",
+          "type": "string"
+        },
+        {
+          "slug": "address",
+          "label": "العنوان",
+          "type": "string"
+        },
+        {
+          "slug": "copyright",
+          "label": "حقوق النشر",
+          "type": "string"
+        },
+        {
+          "slug": "announcement_enabled",
+          "label": "إظهار شريط الإعلان",
+          "type": "boolean"
+        },
+        {
+          "slug": "announcement_text",
+          "label": "نص شريط الإعلان",
+          "type": "string"
+        },
+        {
+          "slug": "announcement_label",
+          "label": "نص رابط الإعلان",
+          "type": "string"
+        },
+        {
+          "slug": "announcement_url",
+          "label": "رابط الإعلان",
+          "type": "url"
+        },
+        {
+          "slug": "app_play_store",
+          "label": "رابط Google Play",
+          "type": "url"
+        },
+        {
+          "slug": "app_app_store",
+          "label": "رابط App Store",
+          "type": "url"
+        },
+        {
+          "slug": "nav",
+          "label": "القائمة الرئيسية",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "label": "التسمية",
+                "type": "string"
+              },
+              {
+                "slug": "url",
+                "label": "الرابط",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "footer_links",
+          "label": "روابط التذييل",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "label": "التسمية",
+                "type": "string"
+              },
+              {
+                "slug": "url",
+                "label": "الرابط",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "social",
+          "label": "حسابات التواصل",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "network",
+                "label": "المنصة",
+                "type": "select",
+                "options": [
+                  "x",
+                  "facebook",
+                  "instagram",
+                  "youtube",
+                  "linkedin",
+                  "tiktok",
+                  "whatsapp",
+                  "telegram",
+                  "snapchat"
+                ]
+              },
+              {
+                "slug": "url",
+                "label": "الرابط",
+                "type": "url"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "content": {
+    "pages": [
+      {
+        "id": "delete-account",
+        "slug": "delete-account",
+        "status": "published",
+        "data": {
+          "title": "حذف الحساب والبيانات",
+          "seo_title": "حذف الحساب والبيانات - شبكة لبيب العقارية",
+          "seo_description": "كيفية تقديم طلب حذف الحساب والبيانات الشخصية لدى شبكة لبيب العقارية.",
+          "layout": [
+            {
+              "_type": "notice",
+              "_version": 1,
+              "_key": "b0",
+              "text": "طلب حذف الحساب والبيانات الشخصية — شبكة لبيب العقارية",
+              "variant": "info"
+            },
+            {
+              "_type": "rich_text",
+              "_version": 1,
+              "_key": "b1",
+              "heading": "",
+              "content": "<h2>حقكم في طلب حذف بياناتكم</h2>\n<p>وفقاً لنظام حماية البيانات الشخصية ولائحته التنفيذية الصادرة عن الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)، يحق لكم طلب إتلاف (حذف) بياناتكم الشخصية لدى <strong>شبكة لبيب العقارية</strong> (ممثلها: محمد سليمان أحمد الفيفي المرخص رخصة فال رقم 1100265801) متى انتهى الغرض النظامي من معالجتها.</p>\n<p>توضّح هذه الصفحة كيفية تقديم طلب حذف الحساب والبيانات، وما يترتب عليه، والاستثناءات النظامية التي قد تحول دون الحذف الفوري الكامل لبعض البيانات.</p>\n<h2>كيف تقدّم طلب الحذف؟</h2>\n<p>يمكنكم تقديم طلب حذف حسابكم وبياناتكم الشخصية بإحدى الطريقتين:</p>\n<p><strong>الطريقة الأولى — من داخل التطبيق:</strong><br />\n1. افتح تطبيق لبيب وسجّل الدخول إلى حسابك.</p>\n<p>2- تأكد أولا من إضافة بريد إلكتروني فعال في صفحة حسابك وتأكيده من خلال رسالة التحقق المرسل إليه.</p>\n<p>3. ثم اذهب إلى: زر الإعدادات “العلوي باليسار” ← حسابي ← اذهب لأسفل الصفحة “حذف الحساب”.<br />\n4. اقرأ التنبيه الظاهر بخصوص آثار الحذف، وأكّد رغبتك بالمتابعة.<br />\n5. أدخل سبب الحذف (اختياري) وأكّد الطلب ثم إرسال.</p>\n<p><strong>الطريقة الثانية — عبر البريد الإلكتروني:</strong></p>\n<p>أرسل طلبك إلى <strong>admin@lbeeb.net</strong> من بريدك المسجَّل والموثق في الحساب، مع ذكر:<br />\n– الاسم الكامل المسجَّل في الحساب.<br />\n– رقم الجوال و البريد الإلكتروني المرتبط بالحساب.<br />\n– نص واضح يفيد طلب “حذف الحساب والبيانات الشخصية”.</p>\n<p>سنتواصل معكم للتحقق من هويتكم قبل تنفيذ الطلب، حماية لحقوقكم من أي طلب حذف مزيَّف أو غير مصرَّح به.</p>\n<h2>الجدول الزمني لتنفيذ الطلب</h2>\n<p>1-التحقق من هوية مقدّم الطلب حتى 3 أيام عمل.<br />\n2-تنفيذ الحذف للبيانات غير الخاضعة لاستثناء نظامي حتى ( 30 يوماً )من تأكيد الطلب<br />\n3-إشعاركم بإتمام الحذف عبر البريد الإلكتروني المسجَّل .</p>\n<h2>ماذا يحدث عند تنفيذ طلب الحذف؟</h2>\n<p>عند تأكيد طلبكم، ستقوم شبكة لبيب بحذف أو إخفاء هوية (Anonymization) البيانات التالية بشكل نهائي:</p>\n<p>– معلومات الحساب الشخصية (الاسم، الصورة، بيانات التواصل المحفوظة في الملف الشخصي).<br />\n– سجلّ التصفّح والتفاعل داخل التطبيق (المفضلة، سجل البحث، الإشعارات).<br />\n– الإعلانات العقارية المنشورة من حسابكم (إن لم تكن مرتبطة بعقد وساطة سارٍ ).<br />\n– رمز إشعارات الدفع (Push Token) ومعرّفات الجهاز المرتبطة بالحساب.</p>\n<h2>استثناءات نظامية على الحذف الفوري الكامل</h2>\n<p>حفاظاً على الامتثال للأنظمة السارية في المملكة، <strong>لا يشمل الحذف</strong> -ويُحتفظ ببعض البيانات بشكل مقيَّد الوصول للمدة التي يحددها النظام- في الحالات الآتية:</p>\n<p>1. <strong>عقود الوساطة العقارية النشطة أو المُتمَّمة:</strong> تُحفظ بياناتها للمدة التي تستوجبها أحكام نظام الوساطة العقارية ولائحته، ومتطلبات الهيئة العامة للعقار، حتى بعد إتمام أو انتهاء الصفقة، حماية لحقوق جميع الأطراف.<br />\n2. <strong>البيانات المالية والمحاسبية:</strong> كسجلات العمولات والفواتير، تُحفظ للمدة النظامية المحددة في الأنظمة الضريبية والمحاسبية السعودية.<br />\n3. <strong>بيانات العناية الواجبة لمكافحة غسل الأموال:</strong> تُحفظ للمدة التي يقررها نظام مكافحة غسل الأموال وتمويل الإرهاب ولائحته التنفيذية، حتى بعد إغلاق الحساب أو انتهاء العلاقة مع العميل.<br />\n4. <strong>البيانات المطلوبة بموجب طلب نظامي من جهة قضائية أو أمنية مختصة:</strong> تُحفظ للمدة التي يحدّدها ذلك الطلب.<br />\n5. <strong>النزاعات القائمة:</strong> أي بيانات متعلقة بنزاع قانوني قائم أو محتمل تُحفظ حتى انتهاء مدة التقادم النظامية وفق نظام المعاملات المدنية.</p>\n<p>في هذه الحالات، يتم تقييد الوصول إلى هذه البيانات بحيث لا تُستخدم إلا للغرض النظامي المحدد لها فقط، ولا تظل متاحة أو ظاهرة في حسابكم النشط بعد الحذف.</p>\n<h2>إلغاء طلب الحذف</h2>\n<p>يمكنكم التواصل معنا عبر <strong>admin@lbeeb.net</strong> لإلغاء طلب الحذف خلال فترة المعالجة (30 يوماً)، قبل تنفيذه نهائياً، إن غيّرتم رأيكم.</p>\n<h2>التواصل بخصوص طلبات الحذف</h2>\n<p>📧 admin@lbeeb.net<br />\n📞 <a href=\"http://tell:+966597892213\">0597892213</a><br />\n📍 شبكة لبيب العقارية، المدينة المنورة، حي السد، شارع عمر بن إسحاق بن يسار، الرمز البريدي 42382<br />\n🏛️ ترخيص فال للوساطة العقارية رقم: 1100265801</p>\n<p>إذا رأيتم أن طلبكم لم يُعالَج وفق الأنظمة، يحق لكم تقديم شكوى إلى <strong>الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)</strong> بصفتها الجهة المختصة بتطبيق نظام حماية البيانات الشخصية في المملكة.</p>\n",
+              "width": "narrow"
+            }
+          ]
+        }
+      },
+      {
+        "id": "terms",
+        "slug": "terms",
+        "status": "published",
+        "data": {
+          "title": "الشروط والأحكام",
+          "seo_title": "الشروط والأحكام - شبكة لبيب العقارية",
+          "seo_description": "الشروط والأحكام — شبكة لبيب العقارية، وساطة وتسويق عقاري بالمدينة المنورة.",
+          "layout": [
+            {
+              "_type": "notice",
+              "_version": 1,
+              "_key": "b0",
+              "text": "آخر تحديث: 26-06-2026م",
+              "variant": "updated"
+            },
+            {
+              "_type": "rich_text",
+              "_version": 1,
+              "_key": "b1",
+              "heading": "",
+              "content": "<h2>مقدمة وقبول الشروط</h2>\n<p>تحكم هذه الشروط والأحكام (“الشروط”) استخدامكم لموقع وتطبيقات <strong>شبكة لبيب العقارية </strong> (المشار إليها بـ &#8220;شبكة لبيب&#8221;  أو &#8220;الشبكة&#8221;)، يمثله المرخَّص له بمزاولة نشاط الوساطة والتسويق العقاري من الهيئة العامة للعقار باسم “محمد سليمان أحمد الفيفي” بموجب ترخيص فال رقم <strong>1100265801</strong>، وذلك سواء عبر الموقع الإلكتروني lbeeb.net أو تطبيقات الهاتف على نظامي أندرويد و iOS (مجتمعةً “الخدمة”).</p>\n<p>بمجرد تسجيلكم أو استخدامكم للخدمة، فإنكم توافقون على الالتزام بهذه الشروط وبسياسة الخصوصية المنشورة، وبجميع الأنظمة السارية في المملكة العربية السعودية ذات العلاقة، وفي مقدمتها نظام المعاملات المدنية، ونظام الوساطة العقارية ولائحته التنفيذية، ونظام التجارة الإلكترونية، ونظام مكافحة الجرائم المعلوماتية. إن لم توافقوا على أي من هذه الشروط، يُرجى عدم استخدام الخدمة.</p>\n<h2>1. طبيعة الخدمة ونطاقها</h2>\n<p>تقدّم شبكة لبيب من خلال الخدمة الأنشطة التالية، في حدود ما يسمح به ترخيص فال الصادرة من الهيئة العامة للعقار:</p>\n<p>– <strong>الوساطة العقارية:</strong> التوسط في إتمام صفقات البيع أو التأجير العقاري بين الأطراف مقابل عمولة، وفق عقود الوساطة المعتمدة من الهيئة.<br />\n– <strong>التسويق العقاري والإعلان العقاري:</strong> عرض وترويج العقارات المتاحة للبيع أو الإيجار من خلال الوسائل الدعائية والإعلانية على الموقع والتطبيق.<br />\n– <strong>عرض بيانات ومعلومات عقارية</strong> لمساعدة المستخدمين على اتخاذ قراراتهم، دون أن يُعدّ ذلك استشارة عقارية أو قانونية أو مالية مُلزمة، ما لم يُتفق على ذلك صريحاً.</p>\n<p><strong>جميع عمليات الوساطة العقارية التي تُتم من خلال شبكة لبيب تخضع لعقد وساطة مستقل مكتوب وفق النماذج المعتمدة من الهيئة العامة للعقار، ويُودَع في المنصة الإلكترونية المخصصة لذلك (فال). لا تُعدّ هذه الشروط بديلاً عن عقد الوساطة العقاري، وإنما هي شروط استخدام الخدمة الرقمية فقط.</strong></p>\n<h2>2. التسجيل والحساب</h2>\n<p>للاستفادة من بعض ميزات الخدمة، قد يُطلب منكم إنشاء حساب وتقديم معلومات دقيقة وكاملة ومحدّثة عن هويتكم. أنتم مسؤولون عن:</p>\n<p>– سرية بيانات الدخول لحسابكم وعدم مشاركتها مع الغير.<br />\n– دقة المعلومات التي تقدمونها وتحديثها عند تغيّرها.<br />\n– جميع الأنشطة التي تحدث من خلال حسابكم.</p>\n<p>يحق لشبكة لبيب تعليق أو إغلاق أي حساب يتضمن معلومات غير صحيحة، أو يُستخدم بطريقة مخالفة لهذه الشروط أو للأنظمة السارية.</p>\n<h2>3. التزامات المستخدم</h2>\n<p>يتعهد المستخدم بالامتناع عن:</p>\n<p>1. نشر إعلانات عقارية وهمية أو مضلِّلة أو غير دقيقة، أو تتضمن صوراً أو بيانات لا تخص العقار الفعلي.<br />\n2. انتهاك حقوق الملكية الفكرية لأي طرف ثالث عند نشر المحتوى.<br />\n3. استخدام الخدمة لأي غرض احتيالي، أو لتغطية أو إخفاء مصدر أموال غير مشروع، أو لأي غرض يخالف نظام مكافحة غسل الأموال وتمويل الإرهاب ولائحته التنفيذية.<br />\n4. اختراق أو محاولة اختراق أنظمة الموقع أو التطبيق، أو استخدام برمجيات ضارة، أو القيام بأي فعل يُجرَّم بموجب نظام مكافحة الجرائم المعلوماتية.<br />\n5. انتحال هوية شخص آخر أو تقديم معلومات هوية أو وكالة عقارية غير صحيحة.<br />\n6. استخدام الخدمة بأي طريقة تخالف الأنظمة السارية في المملكة العربية السعودية.</p>\n<h2>4. واجبات وحقوق الشبكة بصفتها وسيطاً عقارياً مرخصاً</h2>\n<p>التزاماً بأحكام نظام الوساطة العقارية ولائحته التنفيذية، تلتزم الشبكة بما يلي تجاه عملائه ومستخدمي الخدمة:</p>\n<p>– عدم إفشاء أي صفقة عقارية تمت عن طريقه أو معلومات أطرافها لغير ذوي الشأن، إلا بالقدر اللازم نظاماً.<br />\n– إطلاع أطراف الصفقة العقارية على المعلومات والبيانات والوثائق ذات الصلة بالصفقة المتاحة لدى الشبكة.<br />\n– وضع رقم ترخيص فال (1100265801) في عقود الوساطة وجميع التعاملات والإعلانات المتعلقة بالنشاط العقاري.<br />\n– عدم التوسط في صفقة توجد فيه مصلحة متعارضة للشبكة إلا بعد إقرار خطي من أطراف الصفقة.<br />\n– عدم إبرام عقد وساطة على عقار ممنوع التصرف فيه إذا كانت الوساطة لا يمكن تنفيذها مع ذلك المنع.<br />\n– الالتزام بضوابط ومعايير الإعلان العقاري الصادرة عن الهيئة العامة للعقار، وعدم نشر أي إعلان وهمي أو مضلِّل أو منتهك لحقوق الملكية الفكرية.</p>\n<p>تُستحق عمولة الوساطة العقارية وفق ما يحدده عقد الوساطة الموقَّع، وبما لا يخالف النسب والأحكام التي يقررها نظام الوساطة العقارية ولائحته التنفيذية.</p>\n<h2>5. الإعلانات العقارية المنشورة على الخدمة</h2>\n<p>كل إعلان عقاري يُنشر على الخدمة يجب أن يكون مُعلِنه من ملاك العقار أو من المفوَّضين عنه بتفويض كتابي أو حكم قضائي، وأن تكون بياناته صحيحة ومطابقة للواقع. تحتفظ الشبكة بحقه في إزالة أي إعلان عقاري وهمي أو مضلِّل أو مخالف لضوابط الإعلان العقاري الصادرة عن الهيئة العامة للعقار، دون الحاجة لإشعار مسبق في الحالات التي يستوجب فيها النظام ذلك.</p>\n<h2>6. الملكية الفكرية</h2>\n<p>جميع المحتويات الموجودة على الخدمة من تصاميم وشعارات وبرمجيات ونصوص (باستثناء المحتوى الذي يرفعه المستخدمون كإعلانات عقارية) هي ملك لشبكة لبيب العقارية أو مرخَّصة لها، ومحمية بموجب أنظمة حماية حقوق المؤلف وحقوق الملكية الفكرية السارية في المملكة. لا يجوز نسخها أو إعادة نشرها أو استخدامها تجارياً دون إذن خطي مسبق.</p>\n<h2>7. حدود المسؤولية</h2>\n<p>تقدّم شبكة لبيب الخدمة بحسن نية وبما يتوافق مع رخصته من الهيئة العامة للعقار، لكنه لا يضمن خلو المحتوى المُدخل من المستخدمين (كالإعلانات العقارية) من الأخطاء كلياً، وإن كان يبذل العناية المعقولة في مراجعتها. لا تكون شبكة لبيب مسؤولاً عن أي ضرر ناتج عن:</p>\n<p>– معلومات غير دقيقة قدّمها المستخدم بنفسه.<br />\n– انقطاع الخدمة لأسباب تقنية خارجة عن السيطرة المعقولة لشبكة لبيب.<br />\n– استخدام المستخدم للخدمة بطريقة تخالف هذه الشروط أو الأنظمة السارية.</p>\n<p>لا يحدّ ما سبق من مسؤولية شبكة لبيب الناشئة عن إخلاله بالتزاماتها كوسيط عقاري مرخص بموجب نظام الوساطة العقارية، أو عن الغش أو الخطأ الجسيم، وفقاً للقواعد العامة في نظام المعاملات المدنية.</p>\n<h2>8. القانون الواجب التطبيق وتسوية المنازعات</h2>\n<p>تخضع هذه الشروط، وتُفسَّر وفقاً لأحكام <strong>نظام المعاملات المدنية</strong> السعودي وسائر الأنظمة السارية في المملكة العربية السعودية، وفي حال نشوء أي نزاع يتعلق باستخدام الخدمة أو خدمات الوساطة العقارية، يُسعى أولاً لحله ودياً، وفي حال تعذّر ذلك تكون الجهة المختصة بنظره هي الجهة القضائية أو شبه القضائية المختصة نظاماً في المملكة العربية السعودية (بما في ذلك اللجان المختصة بمنازعات الأنشطة العقارية لدى الهيئة العامة للعقار، حسب الاختصاص).</p>\n<h2>9. التعديلات على الشروط</h2>\n<p>يحق لشبكة لبيب تحديث هذه الشروط من وقت لآخر لمواكبة أي تطوير نظامي. يُعدّ استمراركم في استخدام الخدمة بعد نشر التحديث موافقةً ضمنية عليه، وسيتم إشعاركم بالتغييرات الجوهرية عبر الوسائل المتاحة.</p>\n<h2>10. إنهاء الاستخدام</h2>\n<p>يحق لشبكة لبيب تعليق أو إنهاء وصولكم إلى الخدمة في حال مخالفتكم لهذه الشروط أو لأي نظام ساري، مع حفظ حق شبكة لبيب في اتخاذ ما يلزم من إجراءات نظامية. يحق لكم أيضاً إيقاف استخدام الخدمة وطلب حذف حسابكم في أي وقت وفق الإجراء المبيَّن في صفحة طلب حذف البيانات.</p>\n<h2>11. التواصل</h2>\n<p>لأي استفسار بخصوص هذه الشروط:</p>\n<p>📧 admin@lbeeb.net<br />\n📞 +966597892213<br />\n📍 المدينة المنورة، حي السد، شارع عمر بن إسحاق بن يسار، الرمز البريدي 42382<br />\n🏛️ ترخيص فال للوساطة العقارية رقم: 1100265801</p>\n",
+              "width": "narrow"
+            }
+          ]
+        }
+      },
+      {
+        "id": "privacy",
+        "slug": "privacy",
+        "status": "published",
+        "data": {
+          "title": "سياسة الخصوصية",
+          "seo_title": "سياسة الخصوصية - شبكة لبيب العقارية",
+          "seo_description": "سياسة الخصوصية — شبكة لبيب العقارية، وساطة وتسويق عقاري بالمدينة المنورة.",
+          "layout": [
+            {
+              "_type": "notice",
+              "_version": 1,
+              "_key": "b0",
+              "text": "آخر تحديث: 26-06-2026م",
+              "variant": "updated"
+            },
+            {
+              "_type": "rich_text",
+              "_version": 1,
+              "_key": "b1",
+              "heading": "",
+              "content": "<h2>مقدمة</h2>\n<p>تحرص <strong>شبكة لبيب العقارية</strong> (“شبكة لبيب”، “الشبكة”، “نحن”)، وممثلها والمرخّص له من الهيئة العامة للعقار بمزاولة نشاط الوساطة العقارية باسم “محمد سليمان أحمد الفيفي” بموجب ترخيص فال رقم <strong>(1100265801)</strong>، على حماية خصوصية مستخدمي تطبيق وموقع الشبكة (ويُشار إليهما معاً بـ “الخدمة”)، وذلك التزاماً بأحكام <strong>نظام حماية البيانات الشخصية</strong> الصادر بالمرسوم الملكي رقم (م/19) وتاريخ 9/2/1443هـ ولائحته التنفيذية الصادرة عن الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)، وبما يتوافق مع متطلبات الهيئة العامة للعقار المنظِّمة لنشاط الوساطة والتسويق العقاري، ونظام التجارة الإلكترونية، ونظام مكافحة الجرائم المعلوماتية.</p>\n<p>توضّح هذه السياسة كيفية جمعنا للبيانات الشخصية ومعالجتها واستخدامها ومشاركتها وحفظها، وما هي حقوقكم كأصحاب بيانات، وكيف يمكنكم ممارسة هذه الحقوق.</p>\n<p>باستخدامكم لخدماتنا، فإنكم تقرّون بأنكم قرأتم هذه السياسة وفهمتموها ووافقتم على معالجة بياناتكم وفقاً لها.</p>\n<h2>1. جهة التحكم في البيانات</h2>\n<p>جهة التحكم في البيانات الشخصية المعالَجة عبر الخدمة هي:</p>\n<p>الاسم : شبكة لبيب العقارية أو اختصاراً “شبكة لبيب”</p>\n<p>المرخص له : محمد سليمان أحمد الفيفي رقم ترخيص فال (الوساطة العقارية) : 1100265801</p>\n<p>البريد الإلكتروني للتواصل : admin@lbeeb.net<br />\nهاتف التواصل : <a href=\"http://tell:+966597892213\">+</a>966597892213<br />\nالعنوان :المدينة المنورة، حي السد، شارع عمر بن إسحاق بن يسار، الرمز البريدي 42382<br />\nالموقع الإلكتروني: lbeeb.net</p>\n<p>جميع الاستفسارات أو الطلبات أو الشكاوى المتعلقة بالبيانات الشخصية تُوجَّه إلى البريد الإلكتروني أعلاه.</p>\n<h2>2. البيانات التي نجمعها</h2>\n<p>نجمع الأنواع التالية من البيانات الشخصية بالحد الأدنى اللازم لتحقيق الغرض من معالجتها، وفقاً لمبدأ “تحديد الحد الأدنى من البيانات” الوارد في اللائحة التنفيذية لنظام حماية البيانات الشخصية:</p>\n<p><strong>أ. بيانات الهوية والتواصل:</strong> الاسم الكامل، رقم الهوية الوطنية/الإقامة (عند الحاجة لإثبات الهوية في معاملة عقارية)، رقم الجوال، البريد الإلكتروني، المدينة/الحي.</p>\n<p><strong>ب. بيانات الحساب:</strong> اسم المستخدم، كلمة المرور (مشفّرة)، صورة الحساب الشخصي (اختياري)، سجل تسجيل الدخول.</p>\n<p><strong>ج. البيانات العقارية والمعاملاتية:</strong> تفاصيل العقارات المعروضة للبيع أو الإيجار أو الطلب، بيانات عقود الوساطة العقارية وما يتصل بها من معلومات الأطراف وفقاً لما تستوجبه نماذج العقود المعتمدة من الهيئة العامة للعقار، تاريخ الحجوزات والمعاينات والمحادثات مع شبكة لبيب.</p>\n<p><strong>د. البيانات المالية المحدودة:</strong> معلومات الدفع اللازمة لإتمام معاملات العمولة أو الخدمة (لا نخزّن بيانات بطاقات الدفع الكاملة؛ تتم معالجتها عبر مزوّدي خدمات دفع مرخّصين من البنك المركزي السعودي “ساما”).</p>\n<p><strong>هـ. البيانات التقنية:</strong> عنوان IP، نوع الجهاز ونظام التشغيل، معرّف الجهاز، سجلات الاستخدام (Logs)، بيانات الموقع الجغرافي التقريبي عند تفعيل خدمات الموقع (لعرض العقارات القريبة)، ملفات تعريف الارتباط (Cookies) ومعرّفات مماثلة.</p>\n<p><strong>و. بيانات الإشعارات:</strong> رمز إشعارات الدفع (Push Notification Token) لإرسال التنبيهات المتعلقة بالطلبات والعروض.</p>\n<p>نلتزم بعدم جمع أي بيانات شخصية حساسة (كالبيانات الصحية أو الدينية أو العرقية) إلا إذا كان ذلك ضرورياً وبموجب مسوّغ نظامي صريح، وفي هذه الحالة سنطلب موافقتكم الصريحة المسبقة.</p>\n<h2>3. الأساس النظامي والغرض من المعالجة</h2>\n<p>نعالج بياناتكم الشخصية بناءً على أحد المسوّغات النظامية الواردة في نظام حماية البيانات الشخصية ولائحته التنفيذية، وتحديداً:</p>\n<p>– <strong>تنفيذ التزام تعاقدي:</strong> لتقديم خدمات الوساطة والتسويق العقاري التي طلبتموها، وإبرام وتنفيذ عقود الوساطة العقارية وفق النماذج المعتمدة من الهيئة العامة للعقار.<br />\n– <strong>الموافقة:</strong> في الحالات التي يتطلب النظام موافقتكم الصريحة عليها (مثل التسويق المباشر عبر الرسائل النصية أو البريد الإلكتروني)، ويمكنكم سحب هذه الموافقة في أي وقت.<br />\n– <strong>المصلحة المشروعة:</strong> لتحسين جودة خدماتنا، وتأمين حساباتكم، ومنع الاحتيال، وتحليل الاستخدام، دون أن يتعارض ذلك مع حقوقكم وحرياتكم الأساسية.<br />\n– <strong>الالتزام النظامي:</strong> للامتثال لمتطلبات الهيئة العامة للعقار (منصة فال، توثيق عقود الوساطة)، والالتزامات الضريبية، ومتطلبات مكافحة غسل الأموال وتمويل الإرهاب، وأي طلب من جهة عامة مختصة وفق الإجراءات النظامية.</p>\n<p>نستخدم البيانات تحديداً للأغراض التالية: تقديم خدمات الوساطة والتسويق العقاري وإدارة طلبات العملاء، التحقق من الهوية ومنع الاحتيال، التواصل بخصوص العروض والمعاينات والعقود، إرسال الإشعارات التشغيلية، تحسين أداء التطبيق والموقع، الامتثال للأنظمة المرعية في المملكة، وأرشفة عقود الوساطة وفق المهل النظامية.</p>\n<p><strong>لا تُستخدم بياناتكم في أي قرار آلي بالكامل (Automated Decision-Making) يحدث آثاراً قانونية جوهرية عليكم دون تدخل بشري، إلا بعد إشعاركم بذلك صريحاً وفقاً لما تتطلبه اللائحة التنفيذية.</strong></p>\n<h2>4. مشاركة البيانات والإفصاح عنها</h2>\n<p>لا نبيع بياناتكم الشخصية لأي طرف ثالث. قد نشارك بياناتكم في الحدود الضرورية فقط مع:</p>\n<p>– <strong>مزوّدي الخدمات التقنية:</strong> مزوّد استضافة الخادم (Server/VPS)، خدمة المصادقة وقاعدة البيانات (PocketBase)، خدمات الإشعارات والتحليلات (مثل Firebase)، وذلك بموجب اتفاقيات معالجة بيانات تضمن سرية بياناتكم وعدم استخدامها لأي غرض آخر.<br />\n– <strong>الجهات العامة المختصة:</strong> كالهيئة العامة للعقار (عبر منصة فال) لتوثيق عقود الوساطة العقارية، والجهات القضائية أو الأمنية، عند الطلب النظامي الموثَّق وفق أحكام نظام حماية البيانات الشخصية، أو تنفيذاً لمتطلبات الإفصاح بموجب نظام مكافحة غسل الأموال وتمويل الإرهاب.<br />\n– <strong>أطراف الصفقة العقارية:</strong> عند الضرورة لإتمام معاملة وساطة عقارية يكون فيها صاحب البيانات طرفاً (مثل البائع والمشتري أو المؤجر والمستأجر)، وبالحد اللازم فقط لإتمام تلك الصفقة، التزاماً بواجب الوسيط العقاري في عدم إفشاء معلومات الصفقات إلا بالقدر اللازم لأطرافها.</p>\n<p>في حال احتاجت شبكة لبيب لنقل بياناتكم أو معالجتها خارج المملكة العربية السعودية (مثل استخدام خدمة سحابية دولية)، فسيتم ذلك وفق الشروط والضمانات التي حدّدتها <strong>لائحة نقل البيانات الشخصية إلى خارج المملكة</strong>، بما يضمن توفير مستوى حماية مماثل لما هو مقرر نظاماً، ودون المساس بالأمن الوطني أو المصالح الحيوية للمملكة.</p>\n<h2>5. الاحتفاظ بالبيانات وحذفها</h2>\n<p>نحتفظ ببياناتكم الشخصية للمدة اللازمة فقط لتحقيق الغرض الذي جُمعت من أجله، ثم نقوم بإتلافها أو إخفاء هويتها (Anonymization)، مع مراعاة الاستثناءات التالية:</p>\n<p>– <strong>عقود الوساطة العقارية ومستنداتها:</strong> تُحفظ للمدة التي تستوجبها أحكام نظام الوساطة العقارية ولائحته، ومتطلبات الهيئة العامة للعقار، ولأغراض إثبات الحقوق عند النزاعات (وفقاً لأحكام التقادم في نظام المعاملات المدنية).<br />\n– <strong>البيانات ذات الصلة بالالتزامات الضريبية والمحاسبية:</strong> تُحفظ للمدد التي يحددها النظام الضريبي السعودي.<br />\n– <strong>بيانات العناية الواجبة لمكافحة غسل الأموال:</strong> تُحفظ للمدة التي يحددها نظام مكافحة غسل الأموال ولائحته التنفيذية حتى بعد انتهاء العلاقة مع العميل.<br />\n– <strong>في حال طلب حذف الحساب:</strong> نقوم بحذف أو إخفاء هوية بياناتكم الشخصية غير الضرورية فوراً، باستثناء البيانات التي يلزم الاحتفاظ بها للأسباب النظامية أعلاه، والتي تُحفظ بشكل مقيَّد الوصول لا يُستخدم إلا عند الضرورة النظامية. (راجع “صفحة طلب حذف البيانات” أدناه للتفاصيل والإجراءات).</p>\n<h2>6. أمن البيانات</h2>\n<p>نطبّق تدابير تقنية وتنظيمية معقولة لحماية بياناتكم من الوصول غير المصرّح به أو التعديل أو الإفشاء أو الإتلاف أو التسريب، تماشياً مع متطلبات نظام مكافحة الجرائم المعلوماتية، ومنها على سبيل المثال: تشفير الاتصال بين التطبيق والخادم (HTTPS/TLS)، تشفير كلمات المرور، التحكم في صلاحيات الوصول للبيانات داخل شبكة لبيب، المراقبة الدورية للأنظمة، والنسخ الاحتياطي الآمن للبيانات.</p>\n<p>في حال وقوع حادثة تسريب أو اختراق قد تُعرّض بياناتكم الشخصية للخطر، فسنقوم بإشعار الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) وإشعاركم -عند الاقتضاء- بحسب الإجراءات والمهل النظامية المحددة في اللائحة التنفيذية لنظام حماية البيانات الشخصية.</p>\n<h2>7. حقوقكم كصاحب بيانات</h2>\n<p>بموجب نظام حماية البيانات الشخصية، يحق لكم:</p>\n<p>1. <strong>الحق في العلم:</strong> معرفة الأساس النظامي والغرض من جمع بياناتكم قبل أو عند جمعها.<br />\n2. <strong>الحق في الوصول:</strong> الحصول على نسخة من بياناتكم الشخصية المعالَجة لدينا.<br />\n3. <strong>حق التصحيح:</strong> طلب تصحيح أو تحديث بياناتكم غير الدقيقة.<br />\n4. <strong>حق الإتلاف/الحذف:</strong> طلب إتلاف بياناتكم الشخصية متى انتهى الغرض من معالجتها، وفق الإجراء الموضح في صفحة طلب حذف البيانات.<br />\n5. <strong>حق سحب الموافقة:</strong> سحب موافقتكم على المعالجة في أي وقت، دون أن يؤثر ذلك على مشروعية المعالجة التي تمت قبل السحب.<br />\n6. <strong>حق تقديم شكوى:</strong> رفع شكوى إلى الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) بصفتها الجهة المختصة بتطبيق النظام، في حال رأيتم أننا لم نلتزم بأحكامه.</p>\n<p>لممارسة أي من هذه الحقوق، يُرجى التواصل معنا عبر البريد الإلكتروني <strong>admin@lbeeb.net</strong> أو الهاتف <strong>+966597892213</strong>. سنرد على طلبكم خلال المدة النظامية المحددة في اللائحة التنفيذية.</p>\n<h2>8. ملفات تعريف الارتباط (Cookies)</h2>\n<p>يستخدم موقعنا وتطبيقنا ملفات تعريف الارتباط وتقنيات مماثلة لتشغيل الخدمة وتحسين تجربة الاستخدام وتحليل حركة الزوار. يمكنكم التحكم في إعدادات ملفات تعريف الارتباط من خلال متصفحكم، مع العلم أن تعطيل بعضها قد يؤثر على عمل بعض ميزات الموقع.</p>\n<h2>9. خصوصية الأحداث القاصرين</h2>\n<p>خدماتنا موجَّهة للأشخاص البالغين (18 سنة فأكثر) القادرين على التعامل في الشأن العقاري وفق نظام المعاملات المدنية. لا نجمع عمداً بيانات شخصية من القاصرين، وفي حال علمنا بذلك سنتخذ الإجراءات اللازمة لإتلاف تلك البيانات.</p>\n<h2>10. التعديلات على هذه السياسة</h2>\n<p>قد نُحدّث هذه السياسة من وقت لآخر لمواكبة أي تطوير نظامي أو تقني. سيُنشر أي تحديث جوهري على هذه الصفحة مع تحديث تاريخ “آخر تحديث”، وسنُشعركم بالتغييرات الجوهرية عبر التطبيق أو البريد الإلكتروني قبل تطبيقها، حيثما يتطلب النظام ذلك.</p>\n<h2>11. التواصل والشكاوى</h2>\n<p>لأي استفسار يتعلق بهذه السياسة أو ممارسة حقوقكم النظامية:</p>\n<p>📧 admin@lbeeb.net<br />\n📞 +966597892213<br />\n📍 المدينة المنورة، حي السد، شارع عمر بن إسحاق بن يسار، الرمز البريدي 42382</p>\n<p>كما يحق لكم التواصل مع الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) أو الهيئة العامة للعقار بخصوص أي شكوى متعلقة بترخيص الوساطة العقارية رقم 1100265801.</p>\n",
+              "width": "narrow"
+            }
+          ]
+        }
+      },
+      {
+        "id": "home",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "الرئيسية",
+          "seo_title": "شبكة لبيب العقارية",
+          "seo_description": "شبكة لبيب العقارية — وساطة وتسويق عقاري مرخّص من الهيئة العامة للعقار بالمدينة المنورة. شريكك الموثوق في تنفيذ أفضل صفقة عقارية.",
+          "layout": [
+            {
+              "_type": "hero",
+              "_version": 1,
+              "_key": "b0",
+              "eyebrow": "شبكة لبيب العقارية",
+              "heading": "شريكك الموثوق في تنفيذ أفضل صفقة عقارية",
+              "subheading": "وساطة وتسويق عقاري بالمدينة المنورة — من البحث عن العقار حتى الإفراغ، بخبرة ميدانية وشفافية كاملة.",
+              "image": {
+                "$media": {
+                  "url": "https://ms.lbeeb.net/wp-content/uploads/2026/12/logo.png",
+                  "alt": "شعار شبكة لبيب العقارية",
+                  "filename": "logo.png"
+                }
+              },
+              "buttons": [],
+              "show_app_badges": true,
+              "align": "center"
+            },
+            {
+              "_type": "features",
+              "_version": 1,
+              "_key": "b1",
+              "heading": "نقدّم بكل اعتزاز",
+              "intro": "خدمات عقارية موثوقة مرخّصة من الهيئة العامة للعقار، عبر تطبيق شبكة لبيب.",
+              "columns": "3",
+              "items": [
+                {
+                  "icon": "home",
+                  "title": "وساطة للبيع والشراء",
+                  "text": "نتوسّط في إتمام صفقات البيع والشراء العقاري وفق عقود وساطة معتمدة من الهيئة العامة للعقار.",
+                  "link_label": ""
+                },
+                {
+                  "icon": "chart",
+                  "title": "وساطة بهدف الاستثمار",
+                  "text": "نساعدك في اختيار الفرصة العقارية الأنسب لاستثمارك ضمن حي النبلاء وغيره من أحياء المدينة.",
+                  "link_label": ""
+                },
+                {
+                  "icon": "check",
+                  "title": "متابعة تامّة حتى الإفراغ",
+                  "text": "نتابع كل خطوات الصفقة: المعاينة، التفاوض، العقد، ثم الإفراغ لدى الجهات المختصة.",
+                  "link_label": ""
+                },
+                {
+                  "icon": "document",
+                  "title": "تقرير تسويقي للمالك",
+                  "text": "تقرير يوضّح قيمة العقار وحركة الطلب والعروض المتاحة لمساعدة المالك على اتخاذ القرار.",
+                  "link_label": ""
+                },
+                {
+                  "icon": "sparkles",
+                  "title": "تقرير بحث للعميل",
+                  "text": "قائمة عقارات مطابقة لطلبك مع تفاصيل كل خيار ومزاياه قبل اتخاذ قرار الشراء.",
+                  "link_label": ""
+                },
+                {
+                  "icon": "location",
+                  "title": "معرفة ميدانية بالمدينة",
+                  "text": "فريق يعرف المدينة المنورة حيّاً بحيّ، ويقف على تفاصيل العقار وتحديثات المنصات الرسمية.",
+                  "link_label": ""
+                }
+              ]
+            },
+            {
+              "_type": "steps",
+              "_version": 1,
+              "_key": "b2",
+              "heading": "كيف نعمل معك؟",
+              "intro": "ثلاث خطوات واضحة من أول تواصل حتى إتمام الصفقة.",
+              "items": [
+                {
+                  "title": "نحدّد احتياجك",
+                  "text": "نتواصل معك لفهم هدفك: بيع، شراء، أو استثمار، والميزانية والمنطقة المفضّلة."
+                },
+                {
+                  "title": "نبحث ونرشّح",
+                  "text": "نجهّز قائمة بالعقارات المناسبة ونرتّب المعاينات، مع تقرير واضح لكل خيار."
+                },
+                {
+                  "title": "نُتم الصفقة ونواصل حتى الإفراغ",
+                  "text": "نتابع العقود والإجراءات النظامية ونبقى معك حتى اكتمال الإفراغ."
+                }
+              ]
+            },
+            {
+              "_type": "faq",
+              "_version": 1,
+              "_key": "b3",
+              "heading": "أسئلة يتكرّر طرحها",
+              "intro": "إجابات سريعة على أكثر ما يهمّ عملاءنا.",
+              "items": [
+                {
+                  "question": "هل شبكة لبيب مرخّصة؟",
+                  "answer": "نعم، شبكة لبيب العقارية يمثلها محمد سليمان الفيفي وهو مرخّص من الهيئة العامة للعقار لمزاولة نشاط الوساطة والتسويق العقاري برخصة فال رقم 1100265801."
+                },
+                {
+                  "question": "ما هي عمولة الوساطة؟",
+                  "answer": "تُحتسب العمولة 2.5% وفق الأنظمة المعتمدة وتُوثَّق في عقد الوساطة قبل البدء، دون أي رسوم غير معلنة."
+                },
+                {
+                  "question": "هل الخدمة متوفّرة عبر التطبيق فقط؟",
+                  "answer": "الخدمة متاحة عبر تطبيق شبكة لبيب على متجري Google Play وApp Store، وبإمكانك أيضاً التواصل معنا مباشرة عبر الوتساب."
+                },
+                {
+                  "question": "كيف أطلب حذف حسابي وبياناتي؟",
+                  "answer": "يمكنك تقديم الطلب من داخل التطبيق أو عبر البريد الإلكتروني. تفاصيل الطرق والجدول الزمني موضّحة في صفحة حذف الحساب والبيانات."
+                }
+              ]
+            },
+            {
+              "_type": "cta",
+              "_version": 1,
+              "_key": "b4",
+              "heading": "جاهز تنفّذ صفقتك العقارية القادمة؟",
+              "text": "شبكة لبيب العقارية في خدمتك — تواصل معنا اليوم وسنبدأ بفهم احتياجك مباشرة.",
+              "buttons": [
+                {
+                  "label": "حمل التطبيق الآن",
+                  "url": "https://app.lbeeb.net",
+                  "style": "primary"
+                }
+              ],
+              "variant": "green"
+            },
+            {
+              "_type": "hero",
+              "_version": 1,
+              "_key": "b5",
+              "eyebrow": "إدارة وتطوير",
+              "heading": "محمد الفيفي",
+              "subheading": "وسيط ومسوق عقاري",
+              "image": {
+                "$media": {
+                  "url": "https://ms.lbeeb.net/wp-content/uploads/2026/12/person.webp",
+                  "alt": "محمد الفيفي",
+                  "filename": "person.webp"
+                }
+              },
+              "buttons": [
+                {
+                  "label": "واتساب",
+                  "url": "https://wa.me/966597892213",
+                  "style": "primary"
+                },
+                {
+                  "label": "الإيميل",
+                  "url": "mailto:admin@lbeeb.net",
+                  "style": "secondary"
+                }
+              ],
+              "show_app_badges": true,
+              "align": "center"
+            }
+          ]
+        }
+      }
+    ],
+    "site_settings": [
+      {
+        "id": "main",
+        "slug": "main",
+        "status": "published",
+        "data": {
+          "description": "شبكة لبيب العقارية تقدم خدمة الوساطة والتسويق العقاري بالمدينة المنورة،شريكك الموثوق في تنفيذ أفضل صفقة عقارية.",
+          "footer_text": "شبكة لبيب العقارية تقدم خدمة الوساطة والتسويق العقاري بالمدينة المنورة،شريكك الموثوق في تنفيذ أفضل صفقة عقارية،رخصة فال: 1100265801",
+          "phone": "+966****2213",
+          "email": "admin@lbeeb.net",
+          "whatsapp": "966597892213",
+          "address": "المدينة المنورة، حي السد، شارع عمر بن إسحاق بن يسار، الرمز البريدي 42382",
+          "copyright": "",
+          "announcement_enabled": false,
+          "announcement_text": "",
+          "announcement_label": "",
+          "app_play_store": "https://play.google.com/store/apps/details?id=net.lbeeb.app",
+          "app_app_store": "https://apps.apple.com/app/id6787720577",
+          "nav": [
+            {
+              "label": "الرئيسية",
+              "url": "/"
+            },
+            {
+              "label": "سياسة الخصوصية",
+              "url": "/privacy/"
+            },
+            {
+              "label": "الشروط والأحكام",
+              "url": "/terms/"
+            },
+            {
+              "label": "حذف الحساب",
+              "url": "/delete-account/"
+            }
+          ],
+          "footer_links": [
+            {
+              "label": "سياسة الخصوصية",
+              "url": "/privacy/"
+            },
+            {
+              "label": "الشروط والأحكام",
+              "url": "/terms/"
+            },
+            {
+              "label": "حذف الحساب والبيانات",
+              "url": "/delete-account/"
+            }
+          ],
+          "social": []
+        }
+      }
+    ]
+  }
 }

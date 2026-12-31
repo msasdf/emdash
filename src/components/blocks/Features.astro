@@ -1,0 +1,56 @@
+---
+import Icon from '../Icon.astro'
+import { hasIcon } from '../../lib/icons'
+import { str } from '../../lib/format'
+
+interface Props {
+  value: Record<string, unknown>
+}
+
+const { value } = Astro.props
+const heading = str(value.heading)
+const intro = str(value.intro)
+const columns = str(value.columns) === '2' ? 2 : 3
+interface Item {
+  icon?: string
+  title?: string
+  text?: string
+  url?: string
+  link_label?: string
+}
+const items = (Array.isArray(value.items) ? value.items : []) as Item[]
+---
+
+<section class="section">
+  <div class="container">
+    {(heading || intro) && (
+      <header class="section__head">
+        {heading && <h2 class="section__title">{heading}</h2>}
+        {intro && <p class="section__desc">{intro}</p>}
+      </header>
+    )}
+    {items.length > 0 && (
+      <div class={`cards cards--${columns} features-cards`}>
+        {items.map((item) => {
+          const icon = str(item.icon)
+          return (
+            <article class="card card--center">
+              {icon && (
+                hasIcon(icon)
+                  ? <span class="card__icon"><Icon name={icon} size={24} /></span>
+                  : <span class="card__icon card__icon--emoji" aria-hidden="true">{icon}</span>
+              )}
+              {item.title && <h3 class="card__title">{str(item.title)}</h3>}
+              {item.text && <p class="card__desc">{str(item.text)}</p>}
+              {item.url && (
+                <a class="card__link" href={str(item.url)} {...(/^https?:\/\//i.test(str(item.url)) ? { target: '_blank', rel: 'noopener' } : {})}>
+                  {str(item.link_label) || 'المزيد'}
+                </a>
+              )}
+            </article>
+          )
+        })}
+      </div>
+    )}
+  </div>
+</section>

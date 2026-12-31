@@ -1,0 +1,37 @@
+---
+import { str } from '../../lib/format'
+
+interface Props {
+  value: Record<string, unknown>
+}
+
+const { value } = Astro.props
+const heading = str(value.heading)
+const intro = str(value.intro)
+interface Item {
+  question?: string
+  answer?: string
+}
+const items = (Array.isArray(value.items) ? value.items : []) as Item[]
+---
+
+{items.length > 0 && (
+  <section class="section section--alt">
+    <div class="container container--narrow">
+      {(heading || intro) && (
+        <header class="section__head">
+          {heading && <h2 class="section__title">{heading}</h2>}
+          {intro && <p class="section__desc">{intro}</p>}
+        </header>
+      )}
+      <div class="faq">
+        {items.map((item) => (
+          <details class="faq__item">
+            <summary>{str(item.question)}</summary>
+            <p>{str(item.answer)}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

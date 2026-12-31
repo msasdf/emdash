@@ -1,0 +1,88 @@
+---
+import Icon from './Icon.astro'
+import type { SiteSettings } from '../lib/site'
+
+interface Props {
+  settings: SiteSettings
+}
+
+const { settings } = Astro.props
+const year = new Date().getFullYear()
+const name = settings.site_name
+const footerLinks = settings.footer_links || []
+const social = (settings.social || []).filter((item) => item.url)
+const socialLabels: Record<string, string> = {
+  x: 'X',
+  facebook: 'Facebook',
+  instagram: 'Instagram',
+  youtube: 'YouTube',
+  linkedin: 'LinkedIn',
+  tiktok: 'TikTok',
+  whatsapp: 'WhatsApp',
+  telegram: 'Telegram',
+  snapchat: 'Snapchat',
+}
+const about = settings.footer_text || settings.description || settings.tagline || ''
+const whatsappHref = settings.whatsapp
+  ? /^https?:\/\//.test(settings.whatsapp)
+    ? settings.whatsapp
+    : `https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, '')}`
+  : null
+const shortAddress =
+  (settings.address || '')
+    .split(/[،,]/)
+    .map((part) => part.trim())
+    .filter(Boolean)[0] || ''
+const hasContact = Boolean(whatsappHref || settings.email || shortAddress)
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__about">
+      <h3>{name}</h3>
+      {about && <p>{about}</p>}
+      {social.length > 0 && (
+        <ul class="site-footer__social">
+          {social.map((item) => (
+            <li>
+              <a href={item.url} target="_blank" rel="noopener">{socialLabels[item.network] || item.network}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+    {footerLinks.length > 0 && (
+      <div>
+        <h4>روابط مهمة</h4>
+        <ul class="site-footer__links">
+          {footerLinks.map((item) => (
+            <li>
+              <a href={item.url} {...(item.target === '_blank' ? { target: '_blank', rel: 'noopener' } : {})}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    {hasContact && (
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul class="site-footer__contact">
+          {whatsappHref && (
+            <li><Icon name="whatsapp" size={18} /><a href={whatsappHref} target="_blank" rel="noopener noreferrer">واتساب</a></li>
+          )}
+          {settings.email && (
+            <li><Icon name="mail" size={18} /><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
+          )}
+          {shortAddress && (
+            <li><Icon name="location" size={18} /><span>{shortAddress}</span></li>
+          )}
+        </ul>
+      </div>
+    )}
+  </div>
+  <div class="container site-footer__bottom">
+    <span>{settings.copyright || `${name} © ${year} جميع الحقوق محفوظة`}</span>
+  </div>
+</footer>

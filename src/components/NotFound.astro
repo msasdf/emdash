@@ -1,0 +1,17 @@
+---
+interface Props {
+  title?: string
+  text?: string
+}
+
+const { title = 'الصفحة غير موجودة', text = 'ربما تم نقل الصفحة أو حذفها.' } = Astro.props
+---
+
+<section class="section">
+  <div class="container container--narrow empty-state">
+    <p class="empty-state__code" aria-hidden="true">404</p>
+    <h1>{title}</h1>
+    <p>{text}</p>
+    <a class="btn btn--primary" href="/">العودة إلى الرئيسية</a>
+  </div>
+</section>

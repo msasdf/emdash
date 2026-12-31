@@ -1,0 +1,50 @@
+---
+import Hero from './blocks/Hero.astro'
+import Features from './blocks/Features.astro'
+import Steps from './blocks/Steps.astro'
+import RichText from './blocks/RichText.astro'
+import ImageText from './blocks/ImageText.astro'
+import Faq from './blocks/Faq.astro'
+import Cta from './blocks/Cta.astro'
+import Notice from './blocks/Notice.astro'
+import Video from './blocks/Video.astro'
+import type { SiteSettings } from '../lib/site'
+
+export interface Block {
+  _type: string
+  _version?: number
+  _key?: string
+  [key: string]: unknown
+}
+
+interface Props {
+  blocks?: Block[]
+  settings: SiteSettings
+}
+
+const { blocks = [], settings } = Astro.props
+const list = Array.isArray(blocks) ? blocks : []
+const firstVideoIndex = list.findIndex((block) => block._type === 'video')
+---
+
+{list.map((block, index) =>
+  block._type === 'hero' ? (
+    <Hero value={block} settings={settings} first={index === 0} />
+  ) : block._type === 'features' ? (
+    <Features value={block} />
+  ) : block._type === 'steps' ? (
+    <Steps value={block} />
+  ) : block._type === 'rich_text' ? (
+    <RichText value={block} />
+  ) : block._type === 'image_text' ? (
+    <ImageText value={block} />
+  ) : block._type === 'faq' ? (
+    <Faq value={block} />
+  ) : block._type === 'cta' ? (
+    <Cta value={block} />
+  ) : block._type === 'notice' ? (
+    <Notice value={block} />
+  ) : block._type === 'video' ? (
+    <Video value={block} eager={index === firstVideoIndex} />
+  ) : null
+)}
