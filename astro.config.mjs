@@ -14,6 +14,9 @@ export default defineConfig({
 		layout: "constrained",
 		responsiveStyles: true,
 	},
+	build: {
+		inlineStylesheets: "always",
+	},
 	vite: {
 		css: {
 			lightningcss: { exclude: Features.LightDark },
