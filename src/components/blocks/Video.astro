@@ -1,7 +1,7 @@
 ---
 import { mediaAlt, mediaUrl, str, truthy } from '../../lib/format'
 import { youtubeId, youtubeThumb } from '../../lib/youtube'
-import { tiktokId } from '../../lib/tiktok'
+import { resolveTiktokShortLink, tiktokId } from '../../lib/tiktok'
 
 interface Props {
   value: Record<string, unknown>
@@ -11,7 +11,11 @@ interface Props {
 const { value, eager = false } = Astro.props
 const rawUrl = str(value.url)
 const ytId = youtubeId(rawUrl)
-const ttId = ytId ? null : tiktokId(rawUrl)
+let ttId = ytId ? null : tiktokId(rawUrl)
+if (!ytId && !ttId && rawUrl) {
+  const resolved = await resolveTiktokShortLink(rawUrl)
+  ttId = resolved ? tiktokId(resolved) : null
+}
 const provider = ytId ? 'youtube' : ttId ? 'tiktok' : ''
 const id = ytId || ttId || ''
 
