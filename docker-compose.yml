@@ -38,10 +38,14 @@ services:
       - traefik.http.middlewares.emdash-lbeeb-https.redirectscheme.scheme=https
       - traefik.http.routers.emdash-lbeeb-web.rule=Host(`${SITE_DOMAIN:-lbeeb.net}`) || Host(`www.${SITE_DOMAIN:-lbeeb.net}`)
       - traefik.http.routers.emdash-lbeeb-web.entrypoints=web
-      - traefik.http.routers.emdash-lbeeb-web.middlewares=emdash-lbeeb-https
+      - traefik.http.middlewares.emdash-lbeeb-www.redirectregex.regex=^https?://www\.(.*)
+      - traefik.http.middlewares.emdash-lbeeb-www.redirectregex.replacement=https://$${1}
+      - traefik.http.middlewares.emdash-lbeeb-www.redirectregex.permanent=true
+      - traefik.http.routers.emdash-lbeeb-web.middlewares=emdash-lbeeb-www,emdash-lbeeb-https
       - traefik.http.routers.emdash-lbeeb-web.service=emdash-lbeeb-svc
       - traefik.http.routers.emdash-lbeeb-websecure.rule=Host(`${SITE_DOMAIN:-lbeeb.net}`) || Host(`www.${SITE_DOMAIN:-lbeeb.net}`)
       - traefik.http.routers.emdash-lbeeb-websecure.entrypoints=websecure
+      - traefik.http.routers.emdash-lbeeb-websecure.middlewares=emdash-lbeeb-www
       - traefik.http.routers.emdash-lbeeb-websecure.tls.certresolver=letsencrypt
       - traefik.http.routers.emdash-lbeeb-websecure.service=emdash-lbeeb-svc
       - traefik.http.services.emdash-lbeeb-svc.loadbalancer.server.port=80
