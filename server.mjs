@@ -12,11 +12,13 @@ const MONTH = 2592000
 
 /**
  * سياسة كاش للملفات الثابتة التي يقدّمها خادم Astro (نفس سياسة lbeeb.net):
- * /_astro والخطوط → سنة immutable، والأيقونة والشعار → شهر.
+ * /_astro والخطوط → سنة immutable، والأيقونة والشعار → شهر،
+ * وصور /_image وملفات الوسائط (معرّفاتها ULID ثابتة) → شهر.
  */
 function cachePolicy(urlPath) {
   if (urlPath.startsWith('/_astro/') || urlPath.startsWith('/fonts/')) return `public, max-age=${YEAR}, immutable`
-  if (urlPath === '/favicon.png' || urlPath === '/favicon.svg' || urlPath === '/logo.png' || urlPath === '/logo-300.png' || urlPath === '/logo-150.png') return `public, max-age=${MONTH}`
+  if (urlPath === '/favicon.png' || urlPath === '/favicon.svg' || urlPath === '/logo.png' || urlPath === '/logo-300.png' || urlPath === '/logo-150.png' || urlPath === '/logo-150.webp' || urlPath === '/logo-300.webp') return `public, max-age=${MONTH}`
+  if (urlPath === '/_image' || urlPath.startsWith('/_emdash/api/media/file/')) return `public, max-age=${MONTH}`
   return ''
 }
 
