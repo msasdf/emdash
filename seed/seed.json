@@ -456,7 +456,7 @@
     {
       "slug": "video",
       "label": "فيديو",
-      "description": "فيديو يوتيوب (عادي أو Shorts) بتحميل كسول",
+      "description": "فيديو يوتيوب أو تيك توك (عادي أو Shorts) بتحميل كسول",
       "icon": "play",
       "category": "المحتوى",
       "currentVersion": 1,
@@ -466,7 +466,7 @@
           "fields": [
             {
               "slug": "url",
-              "label": "رابط يوتيوب",
+              "label": "رابط يوتيوب أو تيك توك",
               "type": "text"
             },
             {
