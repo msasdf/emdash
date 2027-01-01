@@ -22,14 +22,40 @@ function cachePolicy(urlPath) {
   return ''
 }
 
+/** يفرض cache-control على كائن/مصفوفة ترويسات (writeHead قد يتجاوز setHeader). */
+function forceCacheControl(headers, policy) {
+  if (Array.isArray(headers)) {
+    const out = headers.filter((item, index) => !(index % 2 === 0 && String(item).toLowerCase() === 'cache-control'))
+    out.push('cache-control', policy)
+    return out
+  }
+  const out = { ...(headers || {}) }
+  for (const key of Object.keys(out)) {
+    if (key.toLowerCase() === 'cache-control') delete out[key]
+  }
+  out['cache-control'] = policy
+  return out
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0]
   const policy = cachePolicy(urlPath)
   if (policy) {
     const origSetHeader = res.setHeader.bind(res)
+    const origWriteHead = res.writeHead.bind(res)
     res.setHeader = (name, value) => {
       if (String(name).toLowerCase() === 'cache-control') return origSetHeader(name, policy)
       return origSetHeader(name, value)
+    }
+    res.writeHead = (statusCode, statusMessage, headers) => {
+      let message = statusMessage
+      let extra = headers
+      if (typeof statusMessage === 'object' && statusMessage !== null) {
+        extra = statusMessage
+        message = undefined
+      }
+      const forced = forceCacheControl(extra, policy)
+      return message === undefined ? origWriteHead(statusCode, forced) : origWriteHead(statusCode, message, forced)
     }
   }
   handler(req, res)
