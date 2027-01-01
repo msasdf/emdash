@@ -30,6 +30,8 @@ export default defineConfig({
 				directory: "./uploads",
 				baseUrl: "/_emdash/api/media/file",
 			}),
+			// إيقاف شريط التحرير المرئي: حقن سكربت/ودجت التعديل في الصفحات سبّب صفحة بيضاء للمحرِّر في كروم.
+			toolbar: false,
 		}),
 	],
 	fonts: [
